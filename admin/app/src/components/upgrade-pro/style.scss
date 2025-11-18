@@ -1,0 +1,167 @@
+.fk-upgrade-pro-content {
+    text-align: center;
+    .benefits {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 24px;
+        row-gap: 16px;
+        text-align: left;
+        svg {
+            min-width: 16px;
+        }
+    }
+}
+
+.fk-upgrade-pro-cta {
+	width: 100%;
+	height: 52px;
+	background: $warning-yellow;
+    &, &:hover, &:focus {
+        color: $primary-text-color;
+    }
+    &.is-small {
+        min-height: 36px;
+        height: 36px;
+        width: auto;
+    }
+}
+
+.fk-upgrade-pro-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    padding: 0 16px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(2px);
+    z-index: 9980;
+    //content css
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    .fk-upgrade-pro-content {
+        box-shadow: 0px 1px 16px 0px rgba(0, 0, 0, .15);
+        background: $white;
+        border-radius: 12px;
+        padding: 24px;
+        width: 620px;
+        text-align: center;
+        margin-top: 72px;
+    }
+}
+
+.fk-notice.fk-upgrade-pro-header-notice {
+    border-radius: 0;
+    text-align: center;
+    position: sticky;
+    top: 32px;
+    z-index: 9989;
+    min-height: 48px;
+    &.is-error {
+        background: $error-red;
+        .fk-notice-content {
+            * {
+                color: $white !important;
+            }
+        }
+    }
+    &.is-inactive {
+        background: $warning-yellow;
+        .fk-notice-content {
+            * {
+                color: $text-color-2 !important;
+            }
+        }
+    }
+    .fk-notice-content {
+        justify-content: center;
+    }
+    .fk-button {
+        @include text-css(12px, 16px, 500);
+        box-shadow: none;
+        &.fk-white-button {
+            color: $text-color-2 !important;
+        }
+        &.fk-black-button {
+            color: $white !important;
+        }
+    }
+    .fk-notice-dissmissable {
+        top: 18px;
+        svg {
+            height: 12px;
+            width: 12px;
+            path {
+                fill: $text-color-3;
+            }
+        }
+    }
+}
+
+.fk-upgrade-pro-secondary-cta {
+    margin-top: 16px;
+    min-height: 52px;
+    height: 52px;
+}
+
+.fk-admin-modal.fk-upgrade-pro-modal {
+    width: 620px;
+    .fk-components-modal__header {
+        min-height: 36px !important;
+        height: 36px !important;
+    }
+    .fk-modal-content {
+        padding-bottom: 36px !important;
+    }
+}
+
+
+.fk-header-menu.has-header-notice {
+	~ div {
+		.fk-page-header-wrapper {
+			top: calc(32px + 48px);
+		}
+        .fk-tab-section-wrap-container {
+            top: calc(108px + 48px) !important;
+        }
+        .fk-activity-page .fk-table.has-action .fk-card-header {
+            top: calc(152px + 48px) !important;
+        }
+        .fk-subscribers-page .fk-table.has-action .fk-card-header {
+            top: calc(152px + 48px) !important;
+        }
+        .fk-analytics .fk-analytics-filters-wrap {
+            top: calc(108px + 48px) !important;
+        }
+        .fk-analytics .fk-analytics-filters-wrap.after-tabs {
+            top: calc(152px + 48px) !important;
+        }
+        .fk-tab-section-wrap.vertical.has-heading .fk-heading-4 {
+            top: calc(32px + 48px) !important;
+        }
+        .fk-tab-section-wrap.vertical.has-heading > .fk-tab-section-wrap-container > .fk-tab-section-inner {
+            top: calc(88px + 48px) !important;
+        }
+        .fk-table.fk-subscriptions-table .fk-card-header {
+            top: calc(152px + 48px) !important;
+        }
+        .fk-plans-listing-wrap .fk-plans-listing-actions {
+            top: calc(108px + 48px) !important;
+        }
+        .fk-settings-wrap .fk-tab-section-wrap.horizontal .fk-tab-section-wrap-container {
+            top: calc(100px + 48px) !important;
+        }
+        .fk-upgrades-page .fk-tab-section-wrap.horizontal .fk-tab-section-wrap-container {
+            top: calc(108px + 48px) !important;
+        }
+        .fk-logs-details  .fk-page-header-wrapper {
+            top: calc(128px + 48px) !important;
+        }
+        .fk-logs-listing .fk-card-header {
+            top: calc(152px + 48px) !important;
+        }
+	}
+}

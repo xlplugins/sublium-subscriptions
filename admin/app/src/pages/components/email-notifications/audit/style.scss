@@ -1,0 +1,140 @@
+.fk-email-audit {
+  background: #f1f2f9;
+  padding: 16px 12px;
+  border-radius: 12px;
+  margin-top: 24px;
+
+  &.is-active {
+    box-shadow: none !important;
+    background: #f1f2f9;
+  }
+
+  > span {
+    display: block;
+  }
+
+  .fk-email-audit__heading {
+    font-size: 18px;
+    line-height: 20px;
+    font-weight: 500;
+    color: $text-color-2;
+  }
+
+  .fk-email-audit__subheading {
+    font-size: 13px;
+    line-height: 20px;
+    color: $text-color-3;
+  }
+
+  .fk-email-audit__checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+
+    .fk-email-audit__checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      color: $text-color-2;
+
+      span.fk-audit-report-remarks {
+        font-weight: 400;
+        color: $text-color-3;
+      }
+    }
+  }
+
+  .fk-button {
+    margin-top: 16px;
+
+    &.fk-secondary-button {
+      background: transparent;
+    }
+
+    &:disabled {
+      background: transparent !important;
+      color: $blue-base;
+      border: 1px solid $blue-base;
+    }
+  }
+
+  .fk-loader {
+    margin: 0;
+  }
+}
+
+.fk-email-audit-status {
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &.is-success {
+    background: $brand-color;
+  }
+
+  &.is-danger {
+    background: $error-red;
+  }
+
+  &.is-warning {
+    background: $warning-yellow;
+  }
+}
+
+.fk-email-audit-report-modal {
+  .fk-components-modal__content {
+    font-size: 13px;
+    line-height: 20px;
+
+    .fk-email-audit-report__list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+
+      .fk-email-audit-report__list-item {
+        display: flex;
+        gap: 16px;
+
+        .fk-audit-heading {
+          display: block;
+          font-weight: 500;
+          color: $text-color-2;
+        }
+
+        .fk-audit-list-label,
+        .fk-audit-heading {
+          font-weight: 500;
+        }
+
+        .fk-audit-desc {
+          color: $text-color-3;
+        }
+
+        ol,
+        ul {
+          margin: 0;
+          padding-left: 0;
+
+          li a.link {
+            text-decoration: underline;
+            color: $text-color-2;
+            padding: 0 4px;
+          }
+        }
+
+        ul {
+          list-style: disc;
+          list-style-position: inside;
+        }
+      }
+    }
+  }
+}

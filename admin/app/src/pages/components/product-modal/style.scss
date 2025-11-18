@@ -1,0 +1,62 @@
+.fk-admin-modal.fk-add-products-modal {
+    .fk-modal-content {
+        min-height: 50vh;
+    }
+    .fk-products-modal__search-wrap {
+        margin-top: 1px;
+        position: relative;
+        .fk-search-wrap {
+            flex: 1;
+            input {
+                width: 100%;
+                border-start-end-radius: 0;
+                border-end-end-radius: 0;
+            }
+        }
+        .fk-select-control {
+            width: 180px;
+            .components-base-control {
+                border-start-start-radius: 0;
+                border-end-start-radius: 0;
+                border-inline-start: 0;
+                input {
+                    height: 34px;
+                    max-width: 160px;
+                }
+
+            }
+        }
+    }
+    .fk-components-modal__footer {
+        display: block;
+        border-top: 1px solid $border-color;
+        padding: 10px 24px;
+        height: 56px;
+        .fk--tag.is-black {
+            padding: 6px 8px;
+        }
+    }
+    .fk-products-modal__search-list {
+        margin: 16px 0;
+        ul {
+            padding-left: 32px;
+        }
+    }
+    .fk-plan-products-modal__empty {
+        margin: 17vh 0;
+    }
+    .fk-checkbox {
+        .fk-checkbox-control-inner {
+            align-items: center;
+            .fk-checkbox-control__label {
+                max-width: 400px;
+            }
+        }
+    }
+    li {
+        padding-left: 0;
+    }
+}
+.fk-add-product-modal-overlay {
+    z-index: 999999 !important;
+}

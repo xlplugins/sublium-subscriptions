@@ -1,0 +1,9 @@
+.fk-date-time-select {
+    .fk-select-control {
+        width: 80px;
+    }
+    &.is-disabled {
+        pointer-events: none;
+        opacity: 0.5;
+    }
+}

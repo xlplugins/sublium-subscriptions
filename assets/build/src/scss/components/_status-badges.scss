@@ -1,0 +1,42 @@
+// Status Badge Components
+.sublium-status {
+    @include status-badge(#ebf2f6, $secondary-color);
+    margin-left: 2px;
+    
+    &.sublium-default {
+        @include status-badge(#ebf2f6, $secondary-color);
+    }
+    
+    &.sublium-active {
+        @include status-badge(#dcf2ed, $success-color);
+    }
+    
+    &.sublium-error {
+        @include status-badge(#ffe9e9, $error-color);
+    }
+    
+    &.sublium-onhold {
+        @include status-badge(#f8f1e1, $warning-color);
+    }
+}
+
+// Tags
+.sublium-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-sm;
+    color: $secondary-color;
+    background-color: #ebeff1;
+    border-radius: 39px;
+    padding: 0 $spacing-base;
+    height: 20px;
+    
+    &.is-warning-filled {
+        color: $secondary-color;
+        background-color: #ffc65c;
+    }
+}
+

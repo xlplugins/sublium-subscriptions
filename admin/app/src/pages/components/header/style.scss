@@ -1,0 +1,46 @@
+.fk-page-header-wrapper {
+	height: auto;
+	position: sticky;
+	top: 32px;
+	display: flex;
+	justify-content: space-between;
+	background: $white;
+	margin: -24px -24px 0;
+	padding: 24px 24px 16px;
+	z-index: 9987;
+
+	.fk-left-section {
+		@include text-css(24px, 36px, 500);
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		.fk-list-count {
+			@include text-css(13px, 20px, 400);
+			color: $text-color-3;
+			vertical-align: middle;
+			place-self: center;
+		}
+	}
+
+	.fk-right-section {
+		display: flex;
+		gap: 12px;
+	}
+}
+
+.fk-page-header-wrapper.fk-header2 {
+	margin-top: -22px;
+	top: 86px;
+	padding-bottom: 24px;
+
+	.fk-left-section {
+		@include text-css(15px, 28px, 600);
+	}
+}
+
+.fk-page-header__description {
+	a {
+		text-decoration: underline !important;
+	}
+}

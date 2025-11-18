@@ -1,0 +1,297 @@
+// Address Form Components - Direct CSS from original file
+// Update Address Modal Styles
+
+.sublium-modal-overlay.sublium-update-address-modal .sublium-modal {
+    width: 788px;
+    margin: auto;
+    top: 0;
+    bottom: 0;
+    max-height: calc(100vh - 72px);
+    left: 0;
+    right: 0;
+    height: fit-content;
+    overflow: auto;
+}
+
+/* Billing Address Animation Styles */
+.sublium-billing-address {
+    max-height: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    transition: all 0.3s ease-out;
+    display: block !important;
+    visibility: visible !important;
+}
+
+.sublium-billing-address.show {
+    max-height: 1000px; /* Arbitrary large value */
+    opacity: 1;
+    margin-top: 24px;
+}
+
+/* Optional: Add slide animation */
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.sublium-billing-address.sublium-show {
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Optional: Add fade animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.sublium-billing-address.show * {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.sublium-modal-content form {
+    margin-bottom: 0;
+}
+
+.sublium-update-address-modal .sublium-form-row {
+    display: block;
+    margin-bottom: 0;
+}
+
+.sublium-update-address-modal .sublium-form-groups {
+    display: flex;
+    gap: 24px 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    &.sublium-form-shipping-address {
+        margin-top: -8px;
+    }
+}
+
+.sublium-update-address-modal .sublium-form-groups > div {
+    width: calc(50% - 12px);
+    line-height: 1;
+}
+
+.sublium-update-address-modal .sublium-form-row input,
+.sublium-update-address-modal .sublium-form-row select {
+    width: 100% !important;
+    box-sizing: border-box;
+    height: 36px !important;
+    border-radius: 0 !important;
+    border: 1px solid #dedfea !important;
+    font-size: 13px !important;
+    line-height: 20px !important;
+    font-weight: 400;
+    color: #353030;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.sublium-update-address-modal .sublium-form-row label {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: #353030;
+    .required {
+        color: #e15334;
+    }
+}
+
+.sublium-update-address-modal .sublium-form-row p {
+    margin: 0 !important;
+}
+
+.sublium-update-address-modal .sublium-address-section {
+    background: #ffffff;
+}
+
+.sublium-update-address-modal .sublium-address-section input::placeholder {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+    color: #82838e;
+}
+
+.sublium-update-address-modal .sublium-address-section label.screen-reader-text {
+    all: unset;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    color: #353030;
+    position: unset !important;
+    height: auto !important;
+    width: 100% !important;
+}
+
+.sublium-update-address-modal .sublium-modal {
+    width: 740px;
+}
+
+.sublium-update-address-modal .sublium-update-address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sublium-update-address-modal .sublium-address-section h4 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #353030;
+    border-bottom: 1px solid #dedfea;
+    padding-bottom: 8px;
+}
+
+.sublium-update-address-modal .sublium-address-section .sublium-form-group {
+    margin-bottom: 16px;
+}
+
+.sublium-update-address-modal .sublium-address-section .sublium-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.sublium-update-address-modal .sublium-address-section .sublium-form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #353030;
+}
+
+.sublium-update-address-modal .sublium-address-section .sublium-form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dedfea;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.sublium-update-address-modal .sublium-address-section .sublium-form-group input:focus {
+    outline: none;
+    border-color: var(--sublium-theme-color-p);
+    box-shadow: 0 0 0 2px rgba(var(--sublium-theme-color-p-rgb), 0.1);
+}
+
+.sublium-update-address-modal .sublium-checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.sublium-update-address-modal .sublium-checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.sublium-update-address-modal .sublium-checkbox-group label {
+    margin: 0;
+    font-size: 14px;
+    color: #495057;
+    cursor: pointer;
+}
+
+.sublium-update-address-modal .sublium-update-address-form-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #dedfea;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    color: $secondary-color;
+}
+
+.sublium-update-address-modal .sublium-update-address-form .sublium-checkbox-group {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+}
+
+.sublium-update-address-modal .sublium-update-address-form .sublium-form-group label,
+.sublium-update-address-modal .sublium-update-address-form .sublium-checkbox-group label {
+    margin-bottom: 0;
+}
+
+.sublium-update-address-modal .sublium-modal .sublium-modal-header {
+    padding: 16px 24px;
+    box-shadow: 0 1px 6px 0 hsl(0deg 0% 0% / 10%);
+    margin-bottom: 16px;
+}
+
+.sublium-update-address-modal .sublium-selected-option {
+    border-radius: 0;
+}
+
+.sublium-update-address-modal .sublium-dropdown-options {
+    border-radius: 0;
+}
+
+.sublium-update-address-modal .sublium-modal-footer {
+    padding: 10px 24px;
+    border-top: 1px solid #dedfea;
+    margin-top: 16px;
+}
+
+.sublium-update-address-modal .sublium-modal-success,
+.sublium-update-address-modal .sublium-modal-error {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.sublium-update-address-modal .sublium-modal-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.sublium-update-address-modal .sublium-modal-error {
+    background-color: #ffe9e9;
+    color: #e15334;
+}
+
+.sublium-update-address-modal .sublium-success-message,
+.sublium-update-address-modal .sublium-error-message {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Force show billing address section in update address modal */
+.sublium-update-address-modal .sublium-billing-address {
+    max-height: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+    visibility: visible !important;
+    transition: all 0.3s ease !important;
+}
+
+// Responsive styles for address modal
+@media (max-width: 768px) {
+    .sublium-modal-overlay.sublium-update-address-modal .sublium-modal {
+        max-width: 100%;
+        max-height: 100%;
+    }
+}

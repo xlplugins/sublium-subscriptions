@@ -1,0 +1,688 @@
+// Upgrade Components
+.sublium-upgrade-banner {
+    position: relative;
+    margin-bottom: $spacing-md;
+    padding: $spacing-md;
+    background: #f6f6f6;
+    border-radius: $border-radius-lg;
+    color: $secondary-color;
+
+    p {
+        margin: 0 !important;
+    }
+
+    li {
+        list-style-position: inside;
+    }
+
+    &__content {
+        padding-right: $spacing-base;
+    }
+
+    &__button {
+        margin-top: $spacing-sm;
+        @include flex-center;
+        justify-content: center;
+        border-radius: $border-radius-md;
+        padding: 0 $spacing-base;
+        background: $secondary-color;
+        color: #ffffff;
+        min-height: 30px;
+        font-size: $font-size-xs;
+        line-height: $line-height-sm;
+        font-weight: $font-weight-semibold;
+        cursor: pointer;
+        border: none;
+
+        &:focus {
+            box-shadow: none;
+            outline: none;
+        }
+    }
+
+    &__dismiss {
+        all: unset;
+        position: absolute;
+        top: $spacing-base;
+        right: $spacing-base;
+        cursor: pointer;
+        &, &:hover {
+            background: transparent;
+            border: none;
+            outline: none;
+            box-shadow: none;
+        }
+    }
+
+    &__content {
+        line-height: 1.5;
+    }
+}
+
+// Upgrade Modal
+.sublium-upgrade-modal .sublium-modal {
+    width: 640px;
+    border-radius: $border-radius-lg;
+    overflow: auto;
+
+    .sublium-modal-header {
+        padding: $spacing-lg $spacing-lg 0 !important;
+        border-radius: $border-radius-lg $border-radius-lg 0 0;
+        align-items: flex-start !important;
+    }
+
+    .sublium-modal-footer {
+        border-radius: 0 0 $border-radius-lg $border-radius-lg;
+    }
+
+    .sublium-modal-content {
+        padding-top: $spacing-lg !important;
+    }
+
+    .sublium-modal-actions {
+        display: flex;
+        flex-direction: column;
+    }
+    .sublium-recurring-cart {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .sublium-upgrade-item-discount {
+        font-size: 12px;
+        line-height: 16px;
+        color: #55CABB;
+    }
+}
+
+.sublium-modal-overlay.sublium-upgrade-modal {
+    a.sublium-btn-primary {
+        height: 48px;
+        max-height: 48px;
+        border-radius: $border-radius-md;
+        background: $secondary-color !important;
+        color: #ffffff;
+        font-size: $font-size-xl;
+        line-height: $line-height-lg;
+        font-weight: $font-weight-medium;
+    }
+
+    a.sublium-btn-secondary {
+        height: 48px;
+        max-height: 48px;
+        border-radius: $border-radius-md;
+        background-color: #ffffff;
+        border: 1px solid $secondary-color !important;
+        color: $secondary-color;
+        font-size: $font-size-xl;
+        line-height: $line-height-lg;
+        font-weight: $font-weight-medium;
+        margin-top: $spacing-md;
+    }
+
+    .sublium-btn-hint {
+        font-size: $font-size-xs;
+        line-height: $line-height-sm;
+        font-weight: $font-weight-normal;
+        color: $light-gray;
+        margin-top: $spacing-sm;
+    }
+
+    .sublium-notification-content {
+        font-size: $font-size-xs;
+        line-height: $line-height-sm;
+    }
+
+    .sublium-btn-cancel {
+        color: $secondary-color;
+        padding-top: $spacing-md !important;
+    }
+
+    a:focus {
+        box-shadow: none;
+        outline: none;
+    }
+}
+
+// Upgrade Preview Items
+.sublium-upgrade-preview-items {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.sublium-upgrade-banner-cancel-btn {
+    &, &:hover , &:focus {
+        color: $secondary-color;
+    }
+}
+
+.sublium-upgrade-preview-item {
+    padding: $spacing-md;
+    border-radius: $border-radius-md;
+    border: 1px solid $border-color;
+    color: $secondary-color;
+    position: relative;
+
+    &.is-new {
+        background: #f9f9ff;
+    }
+
+    img {
+        border: 1px solid $border-color;
+        border-radius: $border-radius-md;
+        height: 48px;
+        width: 48px;
+        margin: 0 !important;
+    }
+}
+
+.sublium-upgrade-preview-item-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    &:not(:first-child):before {
+        content: '';
+        position: absolute;
+        top: -24px;
+        border-top: 1px dashed $light-gray;
+        width: 100%;
+    }
+}
+
+.sublium-upgrade-preview-item-content {
+    margin-top: $spacing-sm;
+    display: grid;
+    grid-template-columns: 48px 1fr 20% 20%;
+    gap: $spacing-sm;
+}
+
+.sublium-upgrade-preview-item-product-title {
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+    font-weight: $font-weight-normal;
+}
+
+.sublium-upgrade-preview-item-title {
+    font-size: $font-size-sm;
+    line-height: $line-height-base;
+    font-weight: $font-weight-medium;
+}
+
+.sublium-upgrade-preview-item-discount,
+.sublium-upgrade-line-item-discount  {
+    font-size: $font-size-xs;
+    line-height: $line-height-base;
+    font-weight: $font-weight-normal;
+    color: $light-gray;
+    margin-top: 8px;
+}
+
+.sublium-upgrade-preview-items .sublium-checkbox-wrapper {
+    font-size: $font-size-sm;
+    line-height: $line-height-base;
+    font-weight: $font-weight-normal;
+    color: $secondary-color;
+}
+
+.sublium-upgrade-preview-item .sublium-selected-option {
+    height: 30px;
+    max-width: 180px;
+}
+
+.sublium-upgrade-preview-item-qty {
+    font-size: $font-size-xs;
+    line-height: $line-height-base;
+    font-weight: $font-weight-normal;
+    text-align: center;
+    color: $light-gray;
+}
+
+.sublium-upgrade-preview-item-price {
+    font-size: $font-size-sm;
+    line-height: $line-height-base;
+    font-weight: $font-weight-normal;
+    text-align: right;
+
+    .sublium-price {
+        justify-content: flex-end;
+    }
+}
+
+.sublium-upgrade-preview-item-plan {
+    font-size: $font-size-xs;
+    line-height: $line-height-sm;
+    color: $light-gray;
+}
+
+.sublium-upgrade-preview-items {
+    .sublium-front-description {
+        display: none !important;
+    }
+
+    .sublium-radio:checked + span {
+        font-weight: $font-weight-medium;
+    }
+}
+
+// Upgrade Toggle Button
+.sublium-upgrade-toggle-btn {
+    background-color: #ffffff;
+    color: $secondary-color;
+    border: 1px solid $secondary-color;
+    padding: 6px $spacing-base;
+    border-radius: $border-radius-md;
+    cursor: pointer;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    transition: $transition-base;
+    float: unset !important;
+
+    &:hover {
+        background-color: #ffffff;
+        border: 1px solid $secondary-color;
+    }
+
+    &.selected,
+    &.selected:hover {
+        background-color: $light-gray;
+        color: #ffffff;
+        border-color: $light-gray;
+    }
+}
+
+.sublium-upgrade-modal {
+    // Success/Failed Modals
+    &.sublium-upgrade-success-modal .sublium-modal,
+    &.sublium-upgrade-failed-modal .sublium-modal {
+        width: 480px;
+        padding: 44px $spacing-lg 60px;
+        text-align: center;
+    }
+
+    &.sublium-upgrade-success-modal .sublium-modal-header,
+    &.sublium-upgrade-failed-modal .sublium-modal-header {
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+
+    &.sublium-upgrade-success-modal .sublium-modal-description,
+    &.sublium-upgrade-failed-modal .sublium-modal-description {
+        color: $secondary-color;
+        font-size: $font-size-base;
+        line-height: $line-height-lg;
+    }
+}
+
+.sublium-modal-overlay.sublium-upgrade-modal.sublium-upgrade-success-modal .sublium-btn-primary,
+.sublium-modal-overlay.sublium-upgrade-modal.sublium-upgrade-failed-modal .sublium-btn-primary {
+    height: 36px;
+    min-height: 36px;
+    margin-top: $spacing-lg;
+    font-size: 15px;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-lg;
+}
+
+// Upgrade Item Badge
+.sublium-upgrade-item {
+    display: inline;
+
+    span {
+        display: inline-block;
+        background-color: #fcf6eb;
+        color: $warning-color;
+        padding: 4px $spacing-sm;
+        font-size: $font-size-xs;
+        line-height: $font-size-xs;
+        font-weight: $font-weight-medium;
+        border-radius: 4px;
+        border: none;
+        margin-left: $spacing-sm;
+    }
+}
+
+// Dismiss Modal
+.sublium-upgrade-modal.sublium-upgrade-dismiss-modal {
+    .sublium-modal-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: $spacing-md;
+        padding-top: $spacing-sm;
+    }
+
+    .sublium-modal-footer {
+        padding-top: 4px !important;
+    }
+
+    a.sublium-btn-primary {
+        height: 36px;
+        min-height: 36px;
+        font-size: 15px;
+        line-height: $line-height-lg;
+    }
+
+    .sublium-modal-content {
+        padding-top: $spacing-sm !important;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-normal;
+        line-height: $line-height-base;
+    }
+
+    .sublium-modal {
+        width: 480px;
+    }
+}
+
+// Upgrade Summary Modal Styles
+.sublium-upgrade-summary-modal {
+    .sublium-modal {
+        width: 640px;
+        font-size: 13px;
+        line-height: 20px;
+        color: $secondary-color;
+
+        * {
+            box-sizing: border-box;
+        }
+    }
+
+    .sublium-modal-header {
+        padding: 12px 24px 0 !important;
+    }
+
+    .sublium-modal-content {
+        overflow: auto;
+        max-height: calc(100vh - 56px - 72px - 66px);
+    }
+
+    .sublium-notification-banner {
+        margin-top: 0;
+        align-items: flex-start;
+        border-radius: $border-radius-md;
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .sublium-checkbox-hint {
+        margin-bottom: $spacing-md;
+    }
+
+    table {
+        width: 100%;
+        padding-bottom: $spacing-lg;
+        border-collapse: collapse;
+
+        .line-item {
+            td {
+                padding: $spacing-xs 0;
+            }
+
+            img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .sublium-custom-dropdown {
+                min-width: 240px;
+            }
+        }
+
+        .border-top td {
+            border-top: 1px solid $border-color;
+            padding-top: 12px !important;
+        }
+
+        .heading-item td {
+            padding-top: $spacing-md;
+            font-size: 15px;
+            line-height: 24px;
+            font-weight: 500;
+        }
+
+        .total-dues td {
+            padding: 12px 0 $spacing-xs;
+        }
+
+        .recurring-item {
+            td {
+                padding: $spacing-xs 0;
+            }
+
+            &.border-top td {
+                padding-top: $spacing-md;
+            }
+        }
+    }
+
+    td {
+        vertical-align: top;
+        background-color: transparent !important;
+        font-size: 14px;
+        line-height: 18px;
+
+        &:first-child {
+            width: 60%;
+        }
+
+        &:not(:first-child):last-child {
+            text-align: right;
+        }
+    }
+
+    tr {
+        td {
+            padding: $spacing-sm 0;
+        }
+        &:first-child {
+            td {
+                padding-top: 0;
+            }
+        }
+        &.sublium-recurring-row {
+            td {
+                &:first-child {
+                    width: 30%;
+                }
+            }
+        }
+    }
+
+    .sublium-recurring-total-row {
+        display: flex;
+        align-items: flex-start;
+        width: 100%;
+
+        .sublium-recurring-total-label {
+            width: 30%;
+            padding: 12px;
+        }
+
+        .sublium-recurring-total-value {
+            width: 70%;
+            padding: 12px;
+            text-align: right;
+        }
+    }
+
+    .summary-item td {
+        padding: 4px 0;
+        line-height: $line-height-base;
+        .sublium-upgrade-line-item-discount {
+            text-align: right;
+        }
+    }
+
+    .sublium-upgrade-line-item-title {
+        font-size: 14px;
+        line-height: 20px;
+
+        .sublium-info-box {
+            min-width: 280px;
+            left: -8px;
+        }
+    }
+
+    .item-qty {
+        white-space: nowrap;
+    }
+
+    .item-qty,
+    .item-price {
+        font-size: 13px;
+    }
+
+    .item-price {
+        del ~ ins {
+            margin-left: 8px;
+        }
+    }
+
+    .left-wrap {
+        display: flex;
+        gap: $spacing-md;
+        align-items: flex-start;
+        padding-right: $spacing-xs;
+    }
+    .sublium-recurring-container {
+        padding: 0;
+        .sublium-accordion {
+            border: none;
+            margin-bottom: 0;
+        }
+
+        .sublium-accordion-header {
+            background-color: $background-gray;
+            color: $secondary-color;
+            padding: $spacing-base $spacing-md;
+            cursor: pointer;
+            font-weight: $font-weight-medium;
+            font-size: $font-size-md;
+            border-radius: $border-radius-md;
+            @include flex-between;
+
+            &:hover {
+                background-color: $background-gray;
+            }
+
+            &.sublium-expanding {
+                background: $background-gray;
+                border-radius: $border-radius-md $border-radius-md 0 0;
+                margin-bottom: 0;
+            }
+
+            &-right {
+                @include flex-center;
+                gap: $spacing-sm;
+            }
+
+            .sublium-recurring-total-summary {
+                font-size: $font-size-base;
+                font-weight: $font-weight-medium;
+                color: $secondary-color;
+            }
+
+            &.sublium-expanding .sublium-recurring-total-summary {
+                display: none;
+            }
+
+            .dashicons {
+                transition: transform $transition-base;
+
+                &.rotate-180 {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+
+        .sublium-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            background: $background-gray;
+            border-top: none;
+            border-radius: 0;
+            padding: 0;
+            transition: max-height $transition-base;
+
+            &.sublium-expanding {
+                max-height: 500px;
+                overflow: visible;
+                padding: $spacing-base $spacing-md;
+                border-radius: 0 0 $border-radius-md $border-radius-md;
+            }
+
+            table {
+                margin: 0;
+                border: none;
+            }
+        }
+    }
+
+    .bold-item td {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 500;
+        padding-top: 0;
+    }
+    .sublium-front-description {
+        margin-top: 0;
+    }
+    .sublium-upgrade-later-dates-info {
+        font-size: $font-size-xs;
+        line-height: $line-height-sm;
+        color: $light-gray;
+        margin-top: $spacing-sm;
+    }
+}
+
+// Responsive upgrades
+@include mobile {
+    .sublium-upgrade-preview-item-content {
+        grid-template-columns: 48px 1fr 20%;
+    }
+
+    .sublium-upgrade-preview-item-qty {
+        grid-row: 2;
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .sublium-upgrade-preview-modal .sublium-modal {
+        min-width: 100vw;
+        min-height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+
+        .sublium-modal-content {
+            min-height: calc(100vh - 204px);
+        }
+    }
+
+    .sublium-upgrade-summary-modal {
+        .sublium-modal {
+            min-width: 100vw;
+            min-height: 100vh;
+            max-height: 100vh;
+            border-radius: 0;
+            width: unset;
+
+            .sublium-modal-content {
+                min-height: calc(100vh - 164px);
+            }
+        }
+
+        table .line-item .sublium-custom-dropdown {
+            min-width: 160px;
+        }
+    }
+}
+tr.sublium-upgrade-line-item img {
+	width: 48px;
+	border-radius: 8px;
+	border: 1px solid #dedfea;
+}

@@ -1,0 +1,235 @@
+// Dropdown Components
+.sublium-custom-dropdown {
+    position: relative;
+    width: 100%;
+    font-size: $font-size-base;
+    margin-top: $spacing-xs;
+    
+    // Selected option display
+    .sublium-selected-option {
+        @include flex-between;
+        padding: 6px 14px;
+        border: 1px solid $border-color;
+        border-radius: $border-radius-md;
+        background: #ffffff !important;
+        margin: 0;
+        width: 100%;
+        height: 36px;
+        box-sizing: border-box;
+        line-height: 1.5;
+        cursor: pointer;
+        position: relative;
+        
+        .sublium-selected-text {
+            width: 80%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: $font-weight-normal;
+            color: #000;
+            text-align: left;
+            margin: 0;
+        }
+    }
+    
+    // Dropdown options list
+    .sublium-dropdown-options {
+        position: fixed;
+        background-color: #fff !important;
+        border: 1px solid $border-color;
+        border-radius: $border-radius-md;
+        box-shadow: 0 1px 16px 0 rgba(0, 0, 0, 0.15);
+        list-style: none;
+        padding: 0;
+        display: none;
+        z-index: $z-dropdown;
+        margin: 0;
+        max-height: 360px;
+        overflow-y: auto;
+        min-width: 360px;
+        
+        &.active {
+            display: block;
+        }
+        
+        &.dropdown-upward {
+            box-shadow: 0 -1px 16px 0 rgba(0, 0, 0, 0.15);
+        }
+        
+        li {
+            @include flex-between;
+            padding: $spacing-sm 15px;
+            cursor: pointer;
+            color: #000;
+            flex-wrap: wrap;
+            row-gap: 2px;
+            column-gap: $spacing-xs;
+            border-bottom: 1px solid $border-color;
+            
+            &:last-child {
+                border-bottom: 0;
+            }
+            
+            &:hover {
+                background-color: #f8f9fa;
+            }
+            
+            span {
+                line-height: $line-height-base;
+                margin: 0;
+            }
+        }
+    }
+    
+    // Open state
+    &.sublium-open {
+        .sublium-dropdown-options {
+            display: block;
+        }
+    }
+}
+
+// Custom select styling
+.sublium-custom-select {
+    position: relative;
+    @include flex-center;
+    padding: 6px 15px;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-md;
+    font-family: Arial, sans-serif;
+    font-size: $font-size-base;
+    color: $secondary-color;
+    width: 100%;
+    
+    .sublium-label {
+        margin-right: auto;
+        color: #333;
+    }
+    
+    .sublium-old-price {
+        color: #f44336;
+        text-decoration: line-through;
+        font-size: $font-size-base;
+        margin: 0 $spacing-sm;
+    }
+    
+    .sublium-new-price {
+        font-weight: bold;
+        font-size: $font-size-base;
+        color: #333;
+        margin-right: 20px;
+    }
+    
+    // Hide default select
+    select {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+    }
+    
+    // Arrow icon
+    &::after {
+        font-family: "Dashicons";
+        content: "\f347";
+        position: absolute;
+        right: $spacing-base;
+        color: #333;
+        pointer-events: none;
+        font-size: $font-size-base;
+    }
+}
+
+// Ellipsis menu dropdown
+.sublium-elipssis {
+    display: flex;
+    position: relative;
+    
+    .sublium-menu-ellipsis {
+        display: none;
+        position: absolute;
+        list-style: none;
+        background: #fff;
+        padding: 0 !important;
+        margin: 0;
+        right: 0;
+        top: calc(100% + 2px);
+        border: 1px solid $border-color;
+        min-width: 150px;
+        z-index: $z-ellipsis-menu;
+        
+        li {
+            padding: 0;
+            display: block;
+            margin: 0;
+            height: 36px;
+            
+            a {
+                color: $secondary-color;
+                text-decoration: none;
+                font-size: $font-size-base;
+                padding: 0 $spacing-md;
+                border: 0;
+                font-weight: $font-weight-normal;
+                white-space: nowrap;
+                display: flex;
+                align-items: center;
+                width: 100%;
+                text-align: left;
+                min-height: 36px;
+                height: 36px;
+            }
+        }
+    }
+}
+
+// Variation dropdown specific styles
+.sublium-variation-dropdown {
+    margin-top: 8px;
+    
+    .sublium-variation-selector-wrapper {
+        width: 100%;
+    }
+    
+    .sublium-variation-options {
+        .sublium-variation-item {
+            &.selected {
+                background-color: #f0f0f0;
+            }
+            
+            .sublium-select-li-title {
+                width: 100%;
+                max-width: unset;
+            }
+        }
+    }
+}
+
+.sublium-upgrade-product-name {
+    font-weight: $font-weight-medium;
+    margin-bottom: $spacing-xs;
+}
+
+// Responsive dropdowns
+@include mobile {
+    .sublium-custom-dropdown .sublium-dropdown-options {
+        min-width: 280px;
+        max-height: 300px;
+    }
+    
+    .sublium-elipssis {
+        position: absolute;
+        right: 0;
+        height: 30px;
+        width: 30px;
+    }
+    
+    .sublium-variation-dropdown {
+        .sublium-variation-options {
+            min-width: 240px;
+        }
+    }
+}

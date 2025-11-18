@@ -1,0 +1,242 @@
+:root {
+	--sublium-settings-form-group-label-gap: 24px;
+	--sublium-settings-form-group-label-width: 296px;
+	--sublium-settings-input-width: 320px;
+}
+
+.fk-settings-wrap {
+	.fk-tab-section-wrap {
+		display: flex;
+		gap: 24px;
+		&.horizontal {
+			gap: 0;
+			.fk-tab-section-wrap-container {
+				top: 100px;
+				padding-bottom: 24px;
+			}
+		}
+	}
+
+	.sublium-section-heading,
+	.fk-page-header-wrapper  {
+		color: $text-color-2;
+		@include text-css(24px, 36px, 500);
+		margin-bottom: 0;
+		position: sticky;
+		top: 32px;
+		background: $studio-white;
+		z-index: 9987;
+		padding-top: 16px;
+		margin-top: -16px;
+		+ .fk-notice {
+			a {
+				color: $text-color-2;
+				text-decoration: underline !important;
+			}
+		}
+	}
+	.fk-tab-section-wrap-container {
+		.fk-heading-4 {
+			position: sticky;
+			top: 32px;
+			padding: 16px 0;
+			margin: -16px 0 0;
+			background: $studio-white;
+			z-index: 9989;
+			+ .fk-tab-section-inner {
+				top: 80px;
+				.fk-tab-section-item {
+					white-space: nowrap;
+				}
+			}
+		}
+	}
+
+	.fk-content-wrap {
+		width: 100%;
+	}
+
+	.fk-form-buttons {
+		padding-left: calc(var(--sublium-settings-form-group-label-width) + var(--sublium-settings-form-group-label-gap));
+	}
+
+	.fk-pipeline-wrapper {
+		.form-group {
+			margin-top: 36px;
+		}
+
+		.fk-pipeline-manager {
+			display: grid;
+			grid-template-columns: 2fr 1fr 24px;
+			justify-content: space-between;
+			border-bottom: 1px solid $border-color;
+			max-width: 390px;
+			padding-bottom: 8px;
+			margin-bottom: 8px;
+
+			&:last-of-type {
+				margin-bottom: 24px;
+			}
+		}
+
+		.fk-draggable-list {
+			display: flex;
+			gap: 8px;
+			margin-bottom: 16px;
+
+			&:last-child {
+				margin-bottom: 24px;
+			}
+
+			.fk-input-wrapper {
+				padding: 0;
+			}
+		}
+	}
+
+	&.fk-emailNotifications .fk-section-heading {
+		margin-bottom: 16px;
+	}
+
+	.fk-table-table:not(.is-loading)
+		tr:hover
+		th.fk-table-col-sticky.fk-table-item:not(.has-ellipsis) {
+		background-color: $white-smoke;
+	}
+
+	button span {
+		width: max-content;
+	}
+}
+
+.fk-crud-list {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	.fk-permissions {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+	}
+}
+
+.fk-user-modal {
+	.fk-modal-content.fk-components-modal__content {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.fk-toggle {
+		margin-bottom: 0;
+	}
+}
+
+#react-tiny-popover-container.fk-assign-list-container {
+	padding-right: 0;
+
+	.fk-check-list {
+		.fk-options {
+			max-height: 240px;
+			overflow: auto;
+			padding-right: 16px;
+			margin-right: -16px;
+		}
+	}
+
+	.fk-list-selector {
+		padding-right: 16px;
+	}
+	.fk-button {
+		margin-top: 24px;
+	}
+}
+
+.fk-list-selector {
+	.fk-options {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		border-top: 1px solid $border-color;
+		padding-top: 8px;
+		margin-top: 4px;
+	}
+
+	.fk-checkbox .fk-checkbox-control-inner .fk-checkbox-control__label {
+		color: $text-color-2;
+		@include text-css(13px, 20px, 400);
+	}
+
+	input[type="text"] {
+		min-width: 288px;
+		margin-bottom: 24px;
+	}
+
+	.fk-text-control-wrap
+		.fk-text-control-inline
+		.fk-input-icon.fk-input-icon-left {
+		top: -30px;
+	}
+}
+
+.fk-assign-btn {
+	border: 1px solid $border-color;
+	padding: 6px 12px;
+	display: flex;
+	height: 30px;
+	box-sizing: border-box;
+	border-radius: 8px;
+	width: fit-content;
+	gap: 4px;
+	align-items: center;
+}
+
+.fk-user-slider-wrapper {
+	.fk-user-slider {
+		display: grid;
+		grid-template-columns: 70% 30%;
+		height: calc(100vh - 108px);
+		overflow: hidden;
+		overflow-y: auto;
+		margin-top: 24px;
+		padding-right: 24px;
+
+		.fk-left-section {
+			margin-right: 36px;
+		}
+
+		.fk-overview-data {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			margin-bottom: 36px;
+
+			.fk-title {
+				@include text-css(13px, 20px, 400);
+				color: $text-color-3;
+				margin-top: 16px;
+
+				.fk-normal {
+					color: $text-color-2;
+				}
+			}
+		}
+	}
+
+	.fk-user-info {
+		@include text-css(12px, 16px, 400);
+		color: $text-color-2;
+		display: flex;
+		margin-top: 2px;
+
+		.fk-gray {
+			color: $text-color-3;
+		}
+	}
+
+	.fk-ellipsis-menu {
+		position: relative;
+		top: -8px;
+		right: 8px;
+	}
+}

@@ -1,0 +1,32 @@
+.fk-table-column-preferences {
+	> .fk-button {
+		width: 30px;
+		padding: 0;
+	}
+	.components-dropdown__content {
+		width: 320px;
+		padding: 0;
+		overflow: hidden !important;
+		> div {
+			max-height: 360px;
+			overflow: auto !important;
+			padding: 0 16px;
+		}
+	}
+	&__header {
+		position: sticky;
+		top: 0;
+		padding: 16px 16px 16px;
+		margin: 0 -16px 0;
+		background: $white;
+		z-index: 1;
+	}
+	&__footer {
+		position: sticky;
+		bottom: 0;
+		padding: 16px;
+		margin: 0 -16px 0;
+		background: $white;
+		z-index: 1;
+	}
+}

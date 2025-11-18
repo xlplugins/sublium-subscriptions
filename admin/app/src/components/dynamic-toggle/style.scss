@@ -1,0 +1,25 @@
+.fk-dynamic-toggle-wrapper {
+	.fk-container {
+		border: 1px solid $border-color;
+		padding: 12px 16px;
+		border-radius: 8px;
+		margin-bottom: 16px;
+		display: flex;
+		justify-content: space-between;
+        align-items: center;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		.fk-name {
+			@include text-css(15px, 24px, 500);
+			color: $text-color-2;
+		}
+
+		.fk-description {
+			@include text-css(13px, 20px, 400);
+			color: $text-color-3;
+		}
+	}
+}

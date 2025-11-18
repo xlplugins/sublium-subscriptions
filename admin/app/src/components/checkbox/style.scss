@@ -1,0 +1,95 @@
+:disabled {
+	opacity: 0.7;
+}
+.fk-checkbox {
+	--current-checkbox-color: #0073aa;
+	.fk-checkbox-label {
+		font-size: 16px;
+		margin-bottom: 12px;
+		font-weight: 500;
+	}
+	.fk-checkbox-control-inner {
+		display: flex;
+		gap: 8px;
+		input[type="checkbox"] {
+			border-radius: 3px;
+			border: 2px solid $border-color;
+			width: 18px;
+			height: 18px;
+			margin: 1px 0;
+			position: relative;
+			box-shadow: none !important;
+			&:focus {
+				border-color: $border-color;
+				box-shadow: unset;
+			}
+			&:checked:focus {
+				border-color: var(--current-checkbox-color) !important;
+			}
+			&:checked {
+				// background-color: $primary-color;
+				// border: 2px solid $blue-base;
+				// border-color: $blue-base;
+				background-color: var(--current-checkbox-color);
+				border: 2px solid var(--current-checkbox-color);
+				border-color: var(--current-checkbox-color) !important;
+
+				&::before {
+					content: "";
+					position: absolute;
+					border-bottom: 1px solid $studio-white;
+					border-right: 1px solid $studio-white;
+					width: 4px;
+					height: 10px;
+					top: 42%;
+					left: 50%;
+					transform: translate(-50%, -50%) rotate(45deg);
+					margin: 0 !important;
+				}
+			}
+			
+			&:indeterminate {
+				background-color: var(--current-checkbox-color);
+				border: 2px solid var(--current-checkbox-color);
+				border-color: var(--current-checkbox-color) !important;
+				
+				&::before {
+					content: "";
+					position: absolute;
+					background: $studio-white;
+					width: 8px;
+					height: 2px;
+					top: 50%;
+					left: 50%;
+					transform: translate(-50%, -50%);
+					margin: 0 !important;
+					border: none;
+				}
+			}
+		}
+		.fk-checkbox-control__label {
+			font-size: 13px;
+			font-weight: 400;
+			color: $primary-text-color;
+			line-height: 20px;
+			cursor: pointer;
+			display: flex !important;
+			gap: 8px;
+			margin-bottom: 0;
+		}
+	}
+	&.fk-disabled-checkbox {
+		opacity: 0.7;
+		pointer-events: none;
+	}
+	// &.fk-error-checkbox {
+	// 	input {
+	// 		border-color: $error-red !important;
+	// 	}
+	// }
+	&.fk-circle-checkbox {
+		input[type="checkbox"] {
+			border-radius: 50%;
+		}
+	}
+}

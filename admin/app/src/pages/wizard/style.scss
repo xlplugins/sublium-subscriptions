@@ -1,0 +1,270 @@
+.fk-wizard-modal{
+  height: 100vh;
+  .fk-text-light * {
+    color: $text-color-3 !important; 
+  }
+  .fk-components-modal__content {
+    height: calc(100vh - 116px);
+    padding-bottom: 24px !important;
+    .fk-wizard-header{
+      .fk-heading-2 {
+          @include text-css(28px, 40px, 500, $text-color-2);
+        }
+    }
+    .fk-components-modal__footer{
+      background-color: $table-grey;
+      height: 60px;
+      position: sticky;
+      bottom: 0;
+      justify-content: space-between;
+      border-top: 1px solid $border-color;
+    }
+  }
+  &__header-right {
+    margin: -12px;
+  }
+  &__close {
+    padding: 0 16px;
+    border-left: 1px solid $border-color;
+    height: 60px;
+  }
+}
+
+.fk-wizard {
+  &__optin-email {
+    width: 360px;
+    margin: 24px auto 0 !important;
+  }
+  &__gateways-checklist {
+    .fk-checkbox {
+      padding: 12px 16px;
+      border: 1px solid $border-color;
+      border-radius: 12px;
+      text-align: left;
+      max-width: 796px;
+      &.fk-disabled-checkbox {
+        opacity: 1;
+        pointer-events: all;
+      }
+      &.is-checked {
+        border-color: $primary-color;
+        background-color: $primary-color-light;
+				box-shadow: 0 0 0 1px $blue-base !important;
+      }
+      input[type=checkbox] {
+        min-width: 20px;
+        min-height: 20px;
+        &:focus:not(:checked) {
+          border-color: $border-color !important;
+        }
+      }
+    }
+    .fk-checkbox-control-inner {
+      align-items: center;
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    }
+    .fk-checkbox-control__label {
+      flex: 1;
+    }
+    .fk-checklist__options {
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      flex-direction: column;
+    }
+  }
+  &__primary-button {
+    min-width: 240px;
+    height: 48px;
+    margin: 36px auto 0 !important;
+    @include text-css(18px, 28px, 500);
+  }
+  &__link-button {
+    margin: 36px auto 0 !important;
+    background: none;
+    color: $primary-color;
+    text-decoration: underline;
+    @include text-css(14px, 20px, 500);
+    padding: 12px 16px;
+  }
+  &__content{
+    width: 796px;
+    margin: 36px auto 0;
+    text-align: center;
+    &.is-subscription {
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    .fk-form.fk-wizard__plan-data-form form {
+      display: flex;
+      row-gap: 16px;
+      column-gap: 16px;
+      flex-wrap: wrap;
+      .form-group {
+        margin: 0;
+        width: 100%;
+        &.is-half {
+          width: calc(50% - 8px);
+          .fk-text-control-inline.fk-with-prefix input {
+            min-width: unset;
+          }
+        }
+        .hint {
+          margin-bottom: 0;
+        }
+        label {
+          font-weight: 500;
+          gap: 4px;
+        }
+        .fk-with-suffix {
+          input {
+            min-width: auto;
+          }
+        }
+      }
+    }
+    .fk-plan-details_products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 150px);
+      gap: 36px;
+      .fk-plan-details_product-item {
+          position: relative;
+          .fk-plan-details_product-actions {
+              position: absolute;
+              right: 0;
+              top: -26px;
+              height: 24px;
+              width: 24px;
+              visibility: hidden;
+              opacity: 0;
+              transition: all 0.3s ease-in-out;
+              > a, > span {
+                  background: $primary-text-color;
+                  border-radius: 4px;
+                  padding: 4px;
+                  height: 24px;
+                  width: 24px;
+                  visibility: visible;
+                  cursor: pointer;
+              }
+          }
+          &:hover {
+              .fk-plan-details_product-actions {
+                  visibility: visible;
+                  opacity: 1;
+              }
+          }
+          img {
+              object-fit: contain;
+          }
+      }
+    }
+    .fk-plan-products-radio {
+        gap: 36px;
+    }
+    .fk-plan-products-headline {
+      border: 0;
+      padding: 0;
+      @include text-css(13px, 20px);
+      margin-top: 24px;
+    }
+    .fk-plan-billing-heading {
+      margin-bottom: -8px !important;
+    }
+    .fk-plan-products-radio-container {
+      margin-top: 8px;
+    }
+  }
+  &__connect-gateways {
+    align-items: unset !important;
+    width: 642px;
+    margin: 36px auto 0;
+  }
+  &__connect-gateway {
+    padding: 12px 16px;
+  }
+  &__product-type-checklist {
+    .fk-checklist__label {
+      @include text-css(15px, 24px, 500);
+    }
+    .fk-checklist__options {
+      display: flex;
+      justify-content: start;
+      gap: 16px;
+      .fk-checkbox {
+        &.is-checked {
+          .fk-checkbox-control-inner {
+            border-color: $blue-base;
+            box-shadow: 0 0 0 1px $blue-base;
+            background: $blue-light;
+          }
+        }
+        .fk-checkbox-control-inner {
+          display: grid;
+          grid-template-columns: 1fr 20px;
+          align-items: center;
+          border: 1px solid $border-color;
+          padding: 12px 16px;
+          border-radius: 8px;
+          gap: 8px;
+          input {
+            min-width: 20px;
+            min-height: 20px;
+          }
+
+          label{
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            grid-column: 1;
+            grid-row: 1;
+            gap: 0;
+            > div {
+              width: 100%
+            ;
+            }
+          }
+        }
+      }
+    }
+    .fk-input-error {
+      margin-top: 16px !important;
+    }
+    &.has-error {
+      .fk-checkbox-control-inner {
+        border-color: $error-red !important;
+        box-shadow: 0 0 0 1px $error-red;
+      }
+
+    }
+  }
+  &__plan-type-select.fk-select-control {
+    flex-direction: column;
+    .fk-input-wrapper {
+      width: 100%;
+    }
+    .fk-select-control__option {
+      padding: 12px;
+      &:not(:last-child){
+        border-bottom: 1px solid $border-color;
+      }
+      &.is-selected, &:hover {
+        .fk--tag {
+          background: $white;
+        }
+      }
+    }
+    .fk--tag {
+      border: none;
+      font-weight: 500;
+      padding: 4px 8px;
+    }
+    .fk-select-control__control.with-value {
+      padding: 8px 12px;
+    }
+    .fk-select-control__listbox {
+      border: 1px solid $border-color;
+    }
+  }
+}

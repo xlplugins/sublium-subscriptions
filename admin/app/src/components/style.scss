@@ -1,0 +1,280 @@
+.fk-error-tooltip-wrapper {
+	position: relative;
+	width: fit-content;
+	margin-left: 420px;
+}
+
+a.fk-a-no-underline {
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.fk-cursor-pointer {
+	cursor: pointer;
+}
+
+.fk-display-flex {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 5px;
+
+	&.fk-flex-start {
+		justify-content: flex-start;
+	}
+
+	&.fk-space-between {
+		justify-content: space-between;
+	}
+
+	&.fk-flex-end {
+		justify-content: end;
+	}
+
+	&.fk--align-start {
+		align-items: flex-start;
+	}
+
+	&.fk-g4 {
+		gap: 4px;
+	}
+
+	&.gap-8 {
+		gap: 8px;
+	}
+
+	&.gap-12 {
+		gap: 12px;
+	}
+
+	&.gap-16 {
+		gap: 16px;
+	}
+
+	&.gap-20 {
+		gap: 20px;
+	}
+
+	&.gap-24 {
+		gap: 24px;
+	}
+}
+
+.fk-display-flex-column {
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	flex-direction: column;
+
+	&.fk-space-between {
+		justify-content: space-between;
+	}
+
+	&.fk-align-start {
+		align-self: flex-start;
+	}
+
+	&.fk-g4 {
+		gap: 4px;
+	}
+
+	&.gap-8 {
+		gap: 8px;
+	}
+
+	&.gap-16 {
+		gap: 16px;
+	}
+
+	&.set-center {
+		align-items: center;
+	}
+}
+
+body {
+
+	.fk-hide {
+		display: none;
+	}
+
+	.fk-mr-8 {
+		margin-right: 8px;
+	}
+
+	.fk-mr-16 {
+		margin-right: 16px;
+	}
+
+	.fk-mr-24 {
+		margin-right: 24px;
+	}
+
+	.fk-ml-24 {
+		margin-left: 24px;
+	}
+
+	.fk-ml-4 {
+		margin-left: 4px;
+	}
+
+	.fk-ml-8 {
+		margin-left: 8px;
+	}
+
+	.fk-ml-10 {
+		margin-left: 10px;
+	}
+
+	.fk_text_left {
+		text-align: left;
+	}
+
+	.fk-pb-24 {
+		padding-bottom: 24px;
+	}
+
+	.fk_text_right {
+		text-align: right;
+	}
+
+	.fk-pb-gap {
+		padding-bottom: $gap-large;
+	}
+
+	.fk_clear_24 {
+		clear: both;
+		height: 24px;
+	}
+
+	.fk-w-auto {
+		width: auto;
+		min-width: auto;
+	}
+	.fk-w-20 {
+		width: 20px;
+		min-width: 20px;
+	}
+
+	.fk-w-80 {
+		width: 80px;
+		min-width: 80px;
+	}
+
+	.fk-w-210 {
+		width: 210px;
+		min-width: 210px;
+	}
+
+	.fk-h1 {
+		color: $text-color-1;
+		font-size: 1.625rem;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+
+	.fk-h2 {
+		font-size: 1.375rem;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	.fk-h4 {
+		font-size: 13px;
+		font-weight: 400;
+		line-height: 20px;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		&.fk-h4-grey {
+			color: $text-color-3;
+		}
+	}
+
+	.fk-pb-10 {
+		padding-bottom: 10px;
+	}
+
+	.fk-h4-1 {
+		font-size: 15px;
+		font-weight: 400;
+		color: $text-color-3;
+	}
+
+	.fk_w_full {
+		width: 100%;
+	}
+
+	.fk-fit-width {
+	  width: fit-content;
+	}
+
+	.fk-h-20 {
+		min-height: 20px;
+		height: 20px;
+	}
+
+	.fk-h-36 {
+		min-height: 36px;
+		height: 36px;
+	}
+
+	.fk-visibility-hidden {
+       visibility: hidden;
+	}
+
+	label {
+		@include text-css(13px, 20px, 500);
+		color: $text-color-2;
+		margin-bottom: 4px;
+		display: block;
+	}
+
+	// button ripple effect start
+	.fk-button {
+		&.is-primary,
+		&.is-secondary {
+			background-position: center !important;
+			transition: background 0.6s !important;
+		}
+	}
+
+	.fk-button.is-primary:not(.fk-no-ripple):hover {
+		background: $blue-base-2
+			radial-gradient(circle, transparent 1%, $blue-base-2 1%)
+			center/15000% !important;
+	}
+
+	.fk-button.is-primary:not(.fk-no-ripple):active {
+		background-color: rgba(255, 255, 255, 0.5) !important;
+		background-size: 100% !important;
+		transition: background 0s !important;
+	}
+
+	.fk-button.is-secondary.fk-ripple:hover {
+		background: $white radial-gradient(circle, transparent 1%, $white 1%)
+			center/15000% !important;
+	}
+
+	.fk-button.is-secondary.fk-ripple:active {
+		background-color: $blue-base-2 !important;
+		background-size: 100% !important;
+		transition: background 0s !important;
+	}
+
+	// button ripple effect end
+
+	.fk-max-content {
+		width: max-content;
+	}
+
+	.fk-display-none {
+		display: none;
+	}
+}
+
+.fkcrm-wrap {
+	padding: 24px;
+	background: $white;
+}

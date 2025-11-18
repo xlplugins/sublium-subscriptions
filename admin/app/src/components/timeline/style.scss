@@ -1,0 +1,85 @@
+.fk-timeline {
+	margin-top: 24px;
+	display: flex;
+	flex-direction: column;
+
+	.fk-item {
+		padding-left: 22px;
+		line-height: 16px;
+		position: relative;
+		margin-left: 6px;
+		margin-left: 6px;
+		flex-direction: column;
+		align-items: flex-start;
+
+		&:not(:last-child) {
+			border-left: 1px solid $grey-bg;
+			padding-bottom: 24px;
+		}
+		.fk-title {
+			margin-bottom: 2px;
+			@include text-css(13px, 20px, 400);
+			color: $text-color-2;
+
+			a {
+				text-decoration: none;
+				color: $blue-base;
+			}
+
+			.fk-bold {
+				font-weight: 500;
+			}
+		}
+		p {
+			margin: 0;
+		}
+
+		.fk-body{
+			@include text-css(12px, 16px, 400);
+			color: $text-color-3;
+		}
+
+		.fk-status {
+			display: block;
+			height: 12px;
+			width: 12px;
+			border-radius: 100%;
+			position: absolute;
+			left: -6px;
+			top: 0;
+			background: $text-color-2;
+			border: 2px solid $text-color-2;
+			box-sizing: border-box;
+		}
+		.fk-icon-status {
+			display: flex;
+			align-items: center;
+			width: 24px;
+			height: 24px;
+			border-radius: 100%;
+			position: absolute;
+			left: -12px;
+			top: 0;
+			background: $l-blue2;
+			border: 2px solid $l-blue2;
+			box-sizing: border-box;
+
+			svg {
+				margin: 2px 4px;
+			}
+		}
+	}
+}
+
+body.rtl {
+	.fk-item {
+		padding-left: unset;
+		margin-left: unset;
+		padding-right: 22px;
+		margin-right: 6px;
+	}
+	.fk-status {
+		left: unset;
+		right: 0;
+	}
+}

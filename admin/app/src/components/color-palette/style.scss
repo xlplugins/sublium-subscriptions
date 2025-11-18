@@ -1,0 +1,39 @@
+.fk-color-palette {
+    padding: 16px;
+    .palette-title {
+        padding-bottom: 8px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+    }
+    .fk-color-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        .fk-color-swatch {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            border: 1px solid $border-color;
+            cursor: pointer;
+            transition: all 0.3s;
+            &:hover {
+                scale: 1.2;
+            }
+            &.is-selected:not(:hover) {
+                position: relative;
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: -4px;
+                    left: -4px;
+                    height: 28px;
+                    width: 28px;
+                    border: 1px solid $border-color;
+                    border-radius: 50%;
+                    box-shadow: inset 0 0 0 1px #0003;
+                }
+            }
+        }
+    }
+}

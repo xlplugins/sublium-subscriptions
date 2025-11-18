@@ -1,0 +1,34 @@
+.fk-mapping-control {
+	&__item-wrap {
+		display: grid;
+        grid-template-columns: 150px 24px 202px;
+        align-items: center;
+        gap: 24px;
+	}
+    &__dropdown {
+        .components-dropdown__toggle {
+            .fk-button {
+                width: 100%;
+                background: $white;
+                min-height: 36px;
+                height: auto;
+                text-align: left;
+                white-space: normal;
+                span {
+                    justify-content: space-between;
+                    width: 100%;
+                    @include text-css(13px, 20px, 400);
+                }
+                svg {
+                    min-width: 16px;
+                }
+            }
+        }
+        &-content {
+            width: 256px;
+            .fk-checkbox-control-inner {
+                padding: 0 !important;
+            }
+        }
+    }
+}

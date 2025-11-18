@@ -1,0 +1,64 @@
+// Color Variables
+:root {
+    --sublium-theme-color-p: #0073aa;
+    --sublium-theme-color-p-rgb: 0, 115, 170;
+    --sublium-checkbox-color: var(--sublium-theme-color-p);
+    --sublium-radio-color: var(--sublium-theme-color-p);
+}
+
+// Brand Colors
+$primary-color: #0073aa;
+$secondary-color: #353030;
+$success-color: #09B29C;
+$error-color: #E15334;
+$warning-color: #B68F40;
+$light-gray: #82838e;
+$border-color: #dedfea;
+$background-gray: #f6f6f6;
+$white: #fff;
+
+// Typography
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-base: 14px;
+$font-size-md: 15px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+
+$line-height-sm: 16px;
+$line-height-base: 20px;
+$line-height-md: 24px;
+$line-height-lg: 28px;
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-xs2: 6px;
+$spacing-sm: 8px;
+$spacing-base: 12px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 36px;
+
+// Border Radius
+$border-radius-sm: 3px;
+$border-radius-base: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+
+// Breakpoints
+$mobile: 481px;
+$tablet: 768px;
+$desktop: 1200px;
+
+// Z-index
+$z-dropdown: 10000;
+$z-ellipsis-menu: 99999;
+$z-modal: 99999;
+
+// Animation
+$transition-base: 0.3s ease;
+$transition-fast: 0.15s ease;

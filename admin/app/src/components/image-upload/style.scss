@@ -1,0 +1,57 @@
+.fkcrm-image-upload {
+  .fkcrm-image-upload__image-preview {
+    font-size: 16px;
+    text-align: center;
+
+    img {
+      max-width: 240px;
+      max-height: 240px;
+      min-width: 100px;
+      min-height: 100px;
+    }
+  }
+
+  .fkcrm-image-upload__add-image {
+    margin: $gap 0;
+  }
+
+  &.no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px dashed $border-color;
+    padding: 12px 0;
+    border-radius: $border-radius;
+    cursor: pointer;
+  }
+
+  &.has-image {
+    position: relative;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 4px 8px;
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .fkcrm-image-upload__image-action {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 8px;
+      border: 1px solid $border-color;
+      padding: 4px 8px 2px;
+      border-radius: 8px;
+      opacity: 1;
+      background: $studio-white;
+
+      span {
+        cursor: pointer;
+      }
+    }
+  }
+}

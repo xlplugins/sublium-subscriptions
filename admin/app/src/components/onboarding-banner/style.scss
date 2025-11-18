@@ -1,0 +1,28 @@
+.fk-onboarding-banner {
+    padding: 24px;
+    background: $ghost-white;
+    border-radius: 12px;
+    border: 1px solid #B4BAFF;
+    background: linear-gradient(180deg, #ECE9FF 0%, #F3F2FF 100%);
+	box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    // &__content-left {
+    // }
+    &__img {
+        min-height: 212px;
+        border: 1px solid $border-color;
+        border-radius: 12px;
+    }
+}
+.fk-onboarding-video-preview-modal {
+    .fk-modal-content  {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 660px 1fr;
+        .fk-onboarding-banner__todo-list {
+            height: fit-content;
+        }
+        .fk-onboarding-banner__todo-list-header * {
+            color: $text-color-3;
+        }
+    }
+}

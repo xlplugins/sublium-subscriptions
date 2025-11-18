@@ -1,0 +1,19 @@
+table.fk-cart-summary {
+	width: 100%;
+	border-collapse: collapse;
+	td {
+		padding-bottom: 12px;
+	}
+	.summary {
+		td {
+			padding-bottom: 8px;
+		}
+	}
+
+	tfoot {
+		td {
+			border-top: 1px solid $border-color;
+			padding: 12px 0 0;
+		}
+	}
+}

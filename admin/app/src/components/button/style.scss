@@ -1,0 +1,232 @@
+.fk-button {
+	border-radius: 8px;
+	font-size: 15px;
+	position: relative;
+	line-height: 1.6;
+	margin: 0;
+	outline: 1px solid transparent;
+	border: 1px solid transparent;
+	font-weight: 500;
+	padding: 5px 16px;
+	cursor: pointer;
+	height: 36px;
+	transition: ease-in-out 0.3s;
+	text-align: -webkit-center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+
+	&.fk_w_full {
+		width: 100%;
+	}
+
+	&.fk-ellipsis {
+		padding: 6px;
+	}
+
+	span {
+		color: inherit;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		height: 100%;
+		word-break: normal;
+	}
+	.fk-text-transparent {
+		visibility: hidden;
+	}
+	.fk-loading-ring {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		margin: 0 auto;
+	}
+	.fk-btn-count {
+		line-height: 1;
+		padding: 4px;
+		border-radius: 50%;
+		font-size: 90%;
+	}
+
+	// disabled btn
+	&.fk-disabled-btn {
+		pointer-events: none;
+		opacity: 0.5;
+		cursor: default;
+
+		svg {
+			opacity: .3;
+		}
+	}
+
+	&.fk-square-btn {
+		padding: 0;
+		width: 36px;
+	}
+	// small btn
+	&.fk-sm-btn {
+		font-size: 13px;
+		line-height: 16px;
+		padding: 6px 12px;
+		height: 30px;
+	}
+	// large btn
+	&.fk-lg-btn {
+		font-size: 18px;
+		line-height: 1.6;
+		padding: 5px 24px;
+		height: 40px;
+	}
+
+	// Primary btn
+	&.fk-primary-button {
+		background: $primary-color;
+		color: $studio-white;
+		&:hover {
+			background: #005781;
+		}
+		.fk-btn-count {
+			color: $primary-color;
+			background: $studio-white;
+		}
+	}
+	// Secondary btn
+	&.fk-secondary-button {
+		color: $primary-color;
+		background-color: $white;
+		border-color: $primary-color;
+		&:hover {
+			background: $white;
+		}
+		svg {
+			fill: $primary-color;
+		}
+		.fk-btn-count {
+			background: $primary-color;
+			color: $studio-white;
+		}
+	}
+	// Tertiary btn
+	&.fk-tertiary-button {
+		color: $primary-text-color;
+		background-color: transparent;
+		&:hover {
+			background: #f1f2f9;
+		}
+		svg {
+			fill: $primary-text-color;
+		}
+	}
+	// Danger btn
+	&.fk-danger-button {
+		background: $error-red;
+		&:hover {
+			background: #cb4123;
+		}
+		&, & *, &:hover {
+			color: $studio-white !important;
+		}
+	}
+
+	&.fk-danger-secondary-button {
+		border: 1px solid $error-red;
+		color: $error-red;
+		background: transparent;
+		font-weight: 400;
+		&:hover {
+			background: transparent;
+		}
+	}
+	// Success btn
+	&.fk-success-button {
+		background: $brand-color;
+		color: $studio-white;
+		&:hover {
+			background: $brand-color;
+		}
+	}
+	// Dark btn
+	&.fk-dark-button {
+		background-color: $primary-text-color;
+		color: $studio-white;
+		&:hover {
+			background: #080808;
+		}
+	}
+	// Light btn
+	&.fk-light-button {
+		background-color: $gray98;
+		color: $primary-text-color;
+		border: 1px solid $border-color;
+		// &:hover{
+		// 	background: #080808;
+		// }
+		.fk-btn-count {
+			color: $secondary-text-color;
+			background: $grey-bg;
+		}
+	}
+	// Light btn
+	&.fk-secondary-light-button {
+		background-color: $white;
+		color: $text-color-2;
+		border: 1px solid $border-color;
+	}
+	&.fk-warning-button {
+		background: $yellow;
+		color: $studio-white;
+		&:hover {
+			background:  $yellow;
+		}
+	}
+	// Upgrade To Pro btn
+	&.fk-upgrade-button {
+		background-color: $warning-yellow-light;
+		color: $black;
+	}
+	&.fk-no-style-button {
+		background: none;
+		padding: unset;
+		height: unset;
+		border: unset;
+	}
+	&.fk-white-button {
+		background: $studio-white;
+		color: $text-color-2;
+		border: 1px solid $border-color;
+		padding: 0 8px;
+		&.has-box-shadow {
+			border: none;
+			box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.20);
+		}
+	}
+	&.fk-secondary-white-button {
+		border: 1px solid $studio-white;
+		color: $studio-white;
+		background: transparent;
+	}
+	&.fk-black-button {
+		background: $primary-text-color;
+		color: $studio-white;
+		padding: 0 8px;
+	}
+	&.fk-secondary-black-button {
+		border: 1px solid $primary-text-color;
+		color: $primary-text-color;
+		background: transparent;
+	}
+}
+
+.fk-link {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 20px;
+	color: $primary-color;
+	text-decoration: none;
+	display: inline-flex;
+	gap: 8px;
+}
+
+.fk-tooltip.fk-button-tooltip {
+	margin-top: 8px;
+}

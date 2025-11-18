@@ -1,0 +1,32 @@
+// Main SCSS file for My Account
+// Import order is important for proper cascade
+
+// Core
+@import 'abstract/variables';
+@import 'abstract/mixins';
+@import 'base';
+
+// Components
+@import 'components/buttons';
+@import 'components/forms';
+@import 'components/modals';
+@import 'components/modal-buttons';
+@import 'components/address-forms';
+@import 'components/tabs';
+@import 'components/accordion';
+@import 'components/tables';
+@import 'components/notifications';
+@import 'components/status-badges';
+@import 'components/dropdowns';
+@import 'components/products';
+@import 'components/upgrades';
+@import 'components/pagination';
+@import 'components/loading';
+
+// Layout
+@import 'layout/subscription-info';
+@import 'layout/grid';
+@import 'layout/responsive';
+
+// Animations
+@import 'animations/keyframes';

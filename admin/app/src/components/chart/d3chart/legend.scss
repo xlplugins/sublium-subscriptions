@@ -1,0 +1,232 @@
+.fk-legend {
+  &.has-total {
+    padding-bottom: 50px;
+    position: relative;
+  }
+
+  &.fk-legend-direction-column {
+    border-right: 1px solid #dedfea;
+    min-width: 320px;
+
+    .fk-chart-footer & {
+      border-right: none;
+    }
+  }
+}
+
+.fk-legend-list {
+  color: $wp-admin-sidebar;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  width: max-content;
+  height: 20px;
+  right: 24px;
+  z-index: 1;
+
+  .fk-legend-direction-column & {
+    flex-direction: column;
+    height: 300px;
+    overflow: auto;
+
+    .fk-chart-footer & {
+      height: 100%;
+      max-height: none;
+      min-height: none;
+    }
+  }
+
+  .has-total.fk-legend-direction-column & {
+    height: 250px;
+
+    .fk-chart-footer & {
+      height: auto;
+      max-height: 220px;
+      min-height: none;
+    }
+  }
+
+  .fk-legend-direction-row & {
+    flex-direction: row;
+  }
+}
+
+.fk-legend-item {
+  list-style: none;
+  & > button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $studio-white;
+    color: $gray-700;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+    border: none;
+    padding: 0;
+    &:disabled {
+      input {
+        pointer-events: none;
+      }
+    }
+
+    .fk-legend-item-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      position: relative;
+      font-size: 13px;
+      user-select: none;
+      width: 100%;
+
+      &:hover {
+        input {
+          ~ .fk-legend-item-checkmark {
+          }
+        }
+      }
+
+      .fk-legend-item-checkmark {
+        border: 1px solid #dedfea;
+        position: absolute;
+        top: 4px;
+        left: 0;
+        height: 16px;
+        width: 16px;
+        background-color: $studio-white;
+
+        &::after {
+          content: '';
+          position: absolute;
+          display: none;
+        }
+
+        &.fk-legend-item-checkmark-checked {
+          background-color: currentColor;
+          border-color: currentColor;
+
+          &::after {
+            display: block;
+            left: 5px;
+            top: 2px;
+            width: 3px;
+            height: 6px;
+            border: solid $studio-white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+          }
+        }
+      }
+
+      .fk-legend-item-total {
+        margin-left: auto;
+        font-weight: bold;
+      }
+    }
+
+    &:focus {
+      outline: none;
+
+      .fk-legend-item-container {
+        .fk-legend-item-checkmark {
+          outline: 2px solid #dedfea;
+        }
+      }
+    }
+  }
+
+  .fk-legend-direction-column & {
+    margin: 0;
+    padding: 0;
+
+    & > button {
+      min-height: 36px;
+      text-align: left;
+    }
+
+    &:first-child {
+      margin-top: $gap-small;
+    }
+
+    &:last-child::after {
+      content: '';
+      display: block;
+      height: $gap-small;
+      width: 100%;
+    }
+  }
+
+  .fk-legend-direction-row & {
+    padding: 0;
+    margin: 0;
+
+    & > button {
+
+      .fk-legend-item-container {
+        align-items: center;
+
+        .fk-legend-item-checkmark {
+          top: 4px;
+        }
+
+        .fk-legend-item-title {
+          font-weight: 400;
+          font-size: 13px;
+          line-height: 20px;
+          color: $text-color-1;
+        }
+      }
+    }
+  }
+}
+
+.fk-legend-total {
+  align-items: center;
+  background: $studio-white;
+  bottom: 0;
+  color: $gray-700;
+  display: flex;
+  height: 50px;
+  justify-content: center;
+  left: 0;
+  position: absolute;
+  right: 0;
+  text-transform: uppercase;
+
+  &::before {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2));
+    bottom: 100%;
+    content: '';
+    height: 20px;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    transition: opacity 0.3s;
+  }
+
+  .is-scrollable &::before {
+    opacity: 1;
+  }
+}
+
+html[dir="rtl"]{
+  .fk-legend-direction-row .fk-legend-item > button .fk-legend-item-container .fk-legend-item-title{    
+      margin-left: 17px;
+      margin-right: 0;
+    }
+}
+
+@media screen and (max-width: 1280px) {
+  .fk-legend-list { 
+    position: initial;
+    top: unset;
+    right: unset;
+  }
+}

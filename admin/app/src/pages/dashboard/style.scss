@@ -1,0 +1,52 @@
+.fk-dashboard {
+    display: flex;
+    gap: 24px;
+    flex-direction: column;
+    > div {
+        width: 100%;
+    }
+    .fk-mt-24 {
+        margin: 0 !important;
+    }
+    .fk-tiles,
+    .fk-chart,
+    &__table-stats {
+        border: 1px solid $border-color;
+        border-radius: 12px;
+    }
+    &__table-stats {
+        margin-top: 24px;
+	    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    &__bottom-section {
+        display: flex;
+        gap: 24px;
+        > div {
+            &:first-child {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                > div {
+                    &:last-child {
+                        flex: 1;
+                    }
+                }
+            }
+        }
+    }
+    .fk-conversion-activity {
+        border: 1px solid $border-color;
+        border-radius: 12px;
+        padding: 16px;
+        width: 468px;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        &__empty-state {
+            margin-top: 140px;
+        }
+        &__item {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: 1fr auto;
+        }
+    }
+}

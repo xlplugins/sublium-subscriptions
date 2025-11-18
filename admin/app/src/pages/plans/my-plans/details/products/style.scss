@@ -1,0 +1,67 @@
+.fk-plan-details-products {
+    &__accordion.fk-c-s-collapsible {
+        .fk-plan-details-products__label-icon {
+            transition: transform 0.2s ease-in-out;
+        }
+        &.fk-accordion-opened {
+            > .fk-c-s-full > .accordion-inner {
+                padding: 0;
+            }
+            .fk-plan-details-products__label-icon {
+                transform: rotate(90deg);
+            }
+        }
+        .fk-c-s-heading {
+            background: transparent;
+            .fk-accordion-label-elm {
+                font-weight: 400;
+                width: 100%;
+            }
+            .fk-c-s-icon {
+                display: none;
+            }
+        }
+    }
+    .fk-plans-products__variant-switcher {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        > div:first-child {
+            max-height: 480px;
+            overflow: auto;
+        }
+    }
+    .fk-plans-products__selling-plans-table {
+        margin: 0;
+        .fk-text-control-wrap {
+            width: 180px;
+            input {
+                min-width: auto;
+            }
+            .fk-text-control-prefix {
+                background: $white-smoke !important;
+            }
+        }
+        .is-toggle {
+            width: 68px;
+            min-width: 68px;
+        }
+        .is-small-input {
+            .fk-text-control-wrap {
+                width: 120px;
+            }
+        }
+        td {
+            &.has-tooltip {
+                text-decoration: underline;
+                text-decoration-style: dotted;
+            }
+        }
+    }
+    &__exclude-products {
+        .fk-search-wrap {
+            input[type="text"]{
+                width: 100%;
+            }
+        }
+    }
+}

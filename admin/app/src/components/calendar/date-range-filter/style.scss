@@ -1,0 +1,845 @@
+.fk-range-filter .fk-range-filters-container {
+	.fk-button span {
+      display: block;
+	  display: flex;
+	  height: 0;
+	}
+	.fk-calendar.fk-date-range-calender {
+		// position: absolute;
+		// top: 38px;
+		// z-index: 9979;
+		will-change: unset;
+		opacity: 1;
+		background-color: $white;
+		border: 0;
+		border-radius: $border-radius;
+		box-shadow: 0 3px 5px rgba(0,0,0,.05), 0 1px 18px rgba(0,0,0,.09), 0 6px 11px 0px rgba(0,0,0,.1);
+		overflow: visible !important;
+		padding: 16px;
+		width: 518px;
+
+		.DayPicker_transitionContainer {
+			box-shadow: unset;
+		}
+	}
+	.fk-calendar-input.fk-date-range-value .fk-label {
+		left: 14px;
+		top: 10px;
+	}
+}
+
+.react-tiny-popover-container.fk-date-range-filter-content {
+	padding: 0;
+}
+
+.fk-calendar-input .fk-label {
+	position: absolute;
+	top: 6px;
+	left: 12px;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 18px;
+	color: $text-color-3;
+}
+
+.fk-filters-date-content {
+	transform-origin: 0% 0% 0px !important;
+	transform: translateX(-1px) translateY(42px) translateY(0em) scale(1)
+		translateZ(0px) !important;
+
+	&.is-mobile {
+		.components-popover__header {
+			border: none;
+			height: 0;
+		}
+
+		.components-popover__close {
+			transform: translateY(22px);
+		}
+
+		.components-tab-panel__tab-content {
+			height: calc(100% - 46px);
+			overflow: auto;
+		}
+	}
+}
+
+.components-popover.fk-filters-date-content.is-from-bottom-only {
+	transform: unset !important;
+	top: 38px !important;
+}
+
+.fk-filters-date-tabs {
+	height: calc(100% - 42px);
+	border-top: 1px solid $grey-light;
+
+	.components-tab-panel__tabs {
+		display: flex;
+		justify-content: space-between;
+
+		.fk-button {
+			display: block;
+			text-align: center;
+			width: 50%;
+
+			&:focus {
+				box-shadow: none;
+			}
+
+			&.is-active {
+				color: $blue-base;
+				box-shadow: unset;
+				outline: none;
+
+				&::after {
+					content: "";
+					display: block;
+					position: absolute;
+					width: 50px;
+					height: 2px;
+					background: $blue-base;
+					visibility: visible;
+					margin: 0 auto;
+					bottom: 0;
+					left: calc(50% - 25px);
+				}
+			}
+		}
+	}
+
+	.components-tab-panel__tab-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		.fk-segment-selection {
+			.fk-segment-selection-label {
+				background-color: #fff;
+				margin: 10px 15px 0;
+				height: auto;
+				border: 1px solid transparent;
+				padding: 10px;
+				border-radius: 4px;
+			}
+
+			.fk-segment-selection-item {
+				border: 0;
+			}
+
+			.fk-segment-selection-input:checked
+				+ label
+				.fk-segment-selection-label {
+				border-color: $blue-base;
+				color: $blue-base;
+				box-shadow: unset;
+
+				&:before {
+					content: unset;
+				}
+			}
+
+			.fk-segment-selection-container {
+				background-color: #fff;
+				padding: 0 0 10px;
+			}
+		}
+
+		.fk-calendar {
+			background: #fff;
+			height: auto;
+
+			.DayPicker {
+				background: #fff;
+
+				.DayPickerNavigation_svg__horizontal {
+					fill: $blue-base;
+				}
+			}
+
+			.fk-calendar-inputs {
+				.fk-calendar-input-text {
+					border-color: #d3d3d3;
+					padding-top: 5px;
+					padding-bottom: 5px;
+					border-radius: 8px;
+				}
+			}
+
+			.fk-calendar-react-dates .DayPicker_transitionContainer,
+			.fk-calendar-react-dates .CalendarMonthGrid,
+			.fk-calendar-react-dates .CalendarMonth,
+			.fk-calendar-react-dates .DayPicker {
+				background-color: #fff;
+				width: 244px !important;
+				margin: unset !important;
+			}
+		}
+	}
+
+	@include set-grid-item-position(2, 2);
+}
+
+.fk-filters-date-text {
+	font-size: 12px;
+	font-weight: 100;
+	text-transform: uppercase;
+	text-align: center;
+	color: $gray-700;
+	width: 100%;
+	margin: 0;
+	padding: 1em;
+	background-color: $studio-white;
+	box-sizing: border-box;
+}
+
+.fk-filters-date-content-controls {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	align-items: center;
+	padding-bottom: 1em;
+	background-color: $studio-white;
+
+	&.is-custom {
+		border-top: 1px solid $grey-light;
+	}
+
+	.fk-filters-date-button-group {
+		.fk-filters-date-button {
+			padding: 10px 28px;
+			width: auto;
+			height: auto;
+		}
+	}
+}
+
+.fk-filters-date-button-group {
+	padding-top: 1em;
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	&.fk-has-reset-filter {
+		justify-content: flex-end;
+		padding-right: 16px;
+		box-sizing: border-box;
+		.fk-button {
+			margin: 0;
+		}
+	}
+
+	.fk-filters-date-button {
+		justify-content: center;
+		width: 40%;
+		height: 34px;
+		margin: 0 $gap-small;
+	}
+}
+.fk-date-range-calender {
+	.DayPicker_weekHeader {
+		top: 50px;
+		&:last-child {
+			left: 258px !important;
+		}
+	}
+	.CalendarMonth_table tr {
+		display: grid;
+		grid-template-columns: repeat(7, 28px);
+		grid-gap: 6px;
+		box-shadow: none;
+		&:last-child {
+			margin-bottom: unset;
+		}
+	}
+	.DayPicker_weekHeader_ul {
+		display: grid;
+		grid-template-columns: repeat(7, 28px);
+		grid-gap: 6px;
+	}
+	.CalendarMonth_caption {
+		@include text-css(13px, 20px, 400);
+		color: #353030;
+		padding-top: 16px;
+	}
+	.fk-calendar-input .fk-calendar-input-text:focus {
+		border-color: #dedfea !important;
+	}
+	.DayPickerNavigation_leftButton__horizontalDefault {
+		left: 0px;
+		padding-left: unset;
+		top: 18px;
+		padding-top: unset;
+	}
+	.fk-calendar-react-dates .DayPicker {
+		background-color: white;
+		width: 100% !important;
+	}
+	.DayPicker_weekHeaders__horizontal {
+		margin-left: unset;
+	}
+	.DayPickerNavigation_rightButton__horizontalDefault {
+		right: 0px;
+		padding-right: unset;
+		top: 18px;
+		padding-top: unset;
+	}
+	.DayPicker_focusRegion {
+		width: calc(100% - 128px) !important;
+	}
+	.fk-calendar-inputs-to {
+		@include text-css(12px, 18px, 400);
+		color: $text-color-3;
+	}
+	.fk-calendar-react-dates {
+		display: flex;
+		.DayPickerNavigation_button:focus {
+			outline: none;
+		}
+	}
+	.CalendarDay__default {
+		border: unset;
+		color: #353030;
+		width: 28px !important;
+		height: 28px !important;
+		margin-right: 8px;
+		border-radius: 50%;
+		@include text-css(13px, 20px, 400);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		&:hover {
+			background: unset;
+			color: $text-color-2;
+		}
+	}
+	.CalendarDay__blocked_out_of_range {
+		&:hover {
+			background: unset;
+			color: unset;
+		}
+	}
+	.CalendarDay__hovered_span {
+		background: #fff;
+	}
+	.CalendarDay__blocked_out_of_range {
+		color: #82838e;
+	}
+	.DayPickerNavigation_button__default {
+		border: unset;
+		&.active {
+			background: $white;
+		}
+	}
+	.DayPicker_weekHeader_li {
+		width: 28px !important;
+		text-align: center;
+		margin: unset;
+		margin-right: 8px;
+	}
+	.fk-components-dropdown {
+		background: #ffffff;
+		border: 1px solid #dedfea;
+		border-radius: 4px;
+		margin-top: 16px;
+		height: 34px;
+		> .fk-button.fk-dropdown-button {
+			width: 100%;
+			.fk-dropdown-button-labels {
+				span {
+					font-weight: 400;
+					color: #82838e;
+				}
+			}
+			svg path {
+				fill: #82838e;
+			}
+			&.has-value {
+				.fk-dropdown-button-labels {
+					span {
+						color: #353030;
+					}
+				}
+			}
+		}
+	}
+	.fk-dropdown-button-labels {
+		padding: 0px;
+	}
+	.fk-dropdown-button-labels span:first-child {
+		font-size: 13px;
+		line-height: 16px;
+		color: #353030;
+	}
+}
+
+.fk-calendar.fk-date-range-calender {
+	padding: 0;
+	.fk-calendar-react-dates .CalendarDay__selected {
+		background: #0073aa;
+		color: $white;
+		@include text-css(14px, 22px, 400);
+		text-align: center;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		&:hover {
+			content: "";
+			background-color: #0073aa;
+		}
+	}
+
+	.fk-calendar-react-dates .CalendarDay__selected_span {
+		background: #0073aa;
+		border: 1px solid #f1f1f1;
+		color: #fff;
+	}
+
+	.fk-calendar-react-dates .CalendarDay__selected_span {
+		background: #ebf2f6;
+		color: #353030;
+		border-radius: 50%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.fk-choose-filters
+		.fk-components-dropdown
+		.fk-calendar-input
+		.fk-calender-custom-icon {
+		right: 12px;
+		left: unset;
+	}
+
+	.fk-calendar-inputs {
+		background: white;
+	}
+
+	.fk-calendar {
+		background: white;
+		height: auto;
+	}
+
+	.fk-calendar-react-dates .CalendarMonth {
+		background: white;
+		padding: unset !important;
+		width: 244px;
+	}
+
+	.fk-calendar-react-dates .CalendarMonthGrid {
+		background: white;
+		// transform: translateX(0) !important;
+	}
+
+	.CalendarMonthGrid__horizontal {
+		background: white;
+		display: flex;
+		gap: 14px;
+	}
+
+	.fk-calendar-react-dates .DayPicker_transitionContainer {
+		background: white;
+		width: 244px !important;
+	}
+
+	.fk-calendar-inputs {
+		display: grid;
+		grid-template-columns: 244px 1fr 244px;
+		margin: 0;
+		gap: 12px;
+		padding: unset;
+		box-sizing: border-box;
+		justify-content: space-between;
+		min-width: 100%;
+		.fk-calendar-input {
+			width: 100%;
+			margin-top: 0;
+		}
+	}
+
+	.fk-date-picker-container {
+		display: flex;
+		gap: 36px;
+		box-sizing: border-box;
+		padding-top: 2px;
+
+		.DayPickerNavigation {
+			div:first-child {
+				left: 0px;
+				padding: 6px 9px;
+				padding-left: unset;
+				padding-top: unset;
+				position: absolute;
+				top: 18px;
+				line-height: 0.78;
+				border-radius: 8px;
+			}
+			div:last-child {
+				position: absolute;
+				top: 18px;
+				line-height: 0.78;
+				border-radius: 8px;
+				padding: 6px 9px;
+				right: 0px;
+				padding-right: unset;
+				padding-top: unset;
+			}
+		}
+
+		.fk-components-datetime__date {
+			width: 244px;
+			> div:first-child {
+				height: 32px;
+				margin: 12px 0 9px 0;
+				h3 strong {
+					font-weight: 400;
+				}
+				button.fk-button.is-tertiary {
+					color: #82838e !important;
+					padding: 0;
+					&:hover {
+						color: $text-color-2 !important;
+					}
+					&:hover {
+						border-color: none !important;
+					}
+				}
+			}
+			> div:nth-child(2) {
+				> div {
+					text-transform: uppercase;
+					font-weight: 500;
+					font-size: 12px;
+					line-height: 18px;
+				}
+				> button.fk-button {
+					font-weight: 400;
+					font-size: 14px;
+					line-height: 22px;
+					color: $text-color-2;
+					&[aria-label*="Selected"] {
+						color: #ffffff;
+						background: $blue-base;
+					}
+					&:disabled {
+						color: #7a7585;
+						opacity: 1;
+					}
+				}
+			}
+		}
+
+		button.fk-button.components-datetime__date__day {
+			height: 32px;
+			width: 32px;
+			border-radius: 50%;
+		}
+
+		button.has-icon:first-child {
+			padding: 0;
+			justify-content: left;
+		}
+
+		button.has-icon:last-child {
+			padding: 0;
+			justify-content: right;
+		}
+
+		button.has-icon:hover {
+			box-shadow: none !important;
+			background: none !important;
+		}
+	}
+
+	.fk-date-range-input {
+		input.fk-calendar-input-text {
+			padding: 8px 10px 10px 70px;
+			color: $text-color-2;
+			pointer-events: none;
+		}
+		.fk-label {
+			position: absolute;
+			top: 6px;
+			left: 12px;
+			font-weight: 500;
+			font-size: 12px;
+			line-height: 18px;
+			color: #82838e;
+		}
+
+		.fk-calendar-input-text:focus {
+			border-color: $grey-bg !important;
+			box-shadow: none;
+		}
+	}
+	.fk-date-picker-actions {
+		display: flex;
+		justify-content: flex-end;
+		border-top: 1px solid #dedfea;
+		padding: 12px 16px 0;
+		margin: 16px -16px 0;
+		.fk-button.is-primary {
+			min-height: 30px;
+			height: 30px;
+		}
+	}
+	.fk-add-date-btn {
+		border: 1px solid #dedfea;
+	}
+	.components-truncate.components-text.components-heading {
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 22px;
+		color: #353030;
+	}
+	strong {
+		font-weight: 400 !important;
+	}
+	.fk-calendar-inputs {
+		display: flex;
+		margin: 0;
+		gap: 12px;
+		padding: 16px;
+		box-sizing: border-box;
+		justify-content: space-between;
+		min-width: 100%;
+		.fk-calendar-input {
+			width: 100%;
+		}
+	}
+	.fk-calender-custom-icon {
+		right: 26px;
+		left: unset;
+		top: 17px;
+	}
+	.fk-calendar-input-text {
+		margin-top: 0;
+		width: 226px;
+		height: 30px;
+		padding: 8px 10px 10px 76px;
+	}
+	&.fk-calendar {
+		background: white;
+		height: auto;
+		border: 0;
+	}
+	.fk-calendar-inputs {
+		background: white;
+		padding: 0;
+	}
+	.fk-calendar-react-dates .CalendarDay__selected {
+		background: #005a87;
+		border: 1px solid #f1f1f1;
+		color: #fff;
+	}
+
+	.fk-choose-filters
+		.fk-components-dropdown
+		.fk-calendar-input
+		.fk-calender-custom-icon {
+		right: 12px;
+		left: unset;
+	}
+
+	.fk-calendar-react-dates .CalendarMonth {
+		background: white;
+	}
+
+	.fk-calendar-react-dates .CalendarMonthGrid {
+		background: white;
+	}
+
+	.CalendarMonthGrid__horizontal {
+		background: white;
+	}
+
+	.fk-calendar-react-dates .DayPicker_transitionContainer {
+		background: white;
+		width: 100% !important;
+		height: unset !important;
+	}
+	.fk-range-filters-container,
+	& {
+		.fk-dropdown-button {
+			width: 100%;
+			border: 1px solid $grey-bg;
+		}
+		.fk-components-dropdown {
+			background: #ffffff;
+			border: 1px solid #dedfea;
+			border-radius: 4px;
+			margin-top: 16px;
+			height: 34px;
+			> .fk-button.fk-dropdown-button {
+				width: 100%;
+				.fk-dropdown-button-labels {
+					span {
+						font-weight: 400;
+						color: #82838e;
+					}
+				}
+				svg path {
+					fill: #82838e;
+				}
+			}
+		}
+		.fk-dropdown-button-labels {
+			padding: 0px;
+		}
+		.fk-dropdown-button-labels span:first-child {
+			font-size: 13px;
+			line-height: 16px;
+			color: #353030;
+		}
+		.components-popover__content {
+			background-color: #fff;
+			border: 0;
+			border-radius: 4px;
+			box-shadow: 0 3px 5px rgb(0 0 0 / 5%), 0 1px 18px rgb(0 0 0 / 9%),
+				0 6px 11px 0px rgb(0 0 0 / 10%);
+			overflow: visible !important;
+		}
+	}
+}
+.fk-range-filter {
+	position: relative;
+
+	.fk-range-filters-container {
+		.fk-dropdown-button-labels span {
+			@include text-css(13px, 16px, 400);
+			color: $text-color-3;
+		}
+		.fk-dropdown-button.has-value {
+			.fk-dropdown-button-labels span {
+				color: $text-color-2;
+			}
+		}
+	}
+
+	.fk-button.fk-dropdown-button {
+		width: 100%;
+		border: 1px solid $grey-bg;
+		border-radius: 8px;
+		min-width: 252px;
+		&:focus:not(:disabled) {
+			box-shadow: none;
+			outline: none;
+		}
+		.fk-dropdown-button-labels {
+			padding: 0;
+		}
+	}
+	.components-popover__content {
+		background-color: #fff;
+		border: 0;
+		border-radius: 4px;
+		box-shadow: 0 3px 5px rgb(0 0 0 / 5%), 0 1px 18px rgb(0 0 0 / 9%),
+			0 6px 11px 0px rgb(0 0 0 / 10%);
+		overflow: visible !important;
+		padding: 16px;
+		width: 518px;
+
+		& > div {
+			padding: unset;
+		}
+	}
+}
+
+// .fk-choose-filters .fk-range-filter .components-dropdown .fk-calendar-input {
+// 	.fk-calender-custom-icon {
+// 		right: 12px;
+// 		left: unset;
+// 		top: 17px;
+// 	}
+// 	.fk-calendar-input-text {
+// 		margin-top: 0;
+// 		width: 244px;
+// 		height: 30px;
+// 		padding-left: 82px;
+// 	}
+// }
+
+.fk-choose-filters
+	.fk-range-filter
+	.fk-components-dropdown
+	.fk-components-dropdown__content
+	.components-popover__content {
+	width: 612px;
+	margin: 0 14px;
+	padding: 0px;
+}
+
+body .fk-range-filter .fk-add-date-btn .fk-button.is-primary {
+	float: right;
+	min-height: 30px;
+	height: 30px;
+	padding: 5px 12px;
+	margin: 12px 16px;
+}
+
+.fk-filter-wrap
+	.fk-range-filter
+	.fk-range-filters-container
+	.fk-calendar-input-text {
+	height: 30px;
+	border-color: #dedfea;
+}
+
+body.rtl {
+	.fk-calendar.fk-date-range-calender {
+		.fk-date-range-input .fk-label {
+			right: 12px;
+			left: unset;
+		}
+		.fk-calender-custom-icon {
+			left: 12px;
+			right: unset;
+		}
+		.fk-date-range-input input.fk-calendar-input-text {
+			padding: 8px 70px 10px 10px;
+		}
+		.fk-calendar-react-dates .CalendarMonthGrid {
+			position: relative;
+			right: -300px;
+		}
+		.fk-date-picker-container .DayPickerNavigation div {
+			&:first-child {
+				right: 0px;
+				left: unset;
+				transform: rotate(180deg);
+			}
+			&:last-child {
+				right: unset;
+				left: 0px;
+				transform: rotate(180deg);
+			}
+		}
+	}
+	.fk-date-range-calender .DayPicker_weekHeader {
+		&:first-child {
+			right: 0 !important;
+			left: unset !important;
+		}
+		&:last-child {
+			right: 300px !important;
+			left: unset !important;
+		}
+	}
+	.fk-range-filter
+		.fk-range-filters-container
+		.fk-dropdown-button-labels
+		span {
+		text-align: right;
+	}
+}
+
+.fk-components-datetime
+	.fk-components-datetime__time
+	.components-datetime__time-wrapper
+	.components-datetime__time-field
+	select {
+	border: 1px solid $border-color;
+	&:focus {
+		border-color: $blue-base;
+		box-shadow: 0 0 0 1px $blue-base;
+	}
+}

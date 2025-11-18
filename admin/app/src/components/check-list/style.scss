@@ -1,0 +1,23 @@
+.fk-checklist {
+    --current-checklist-color: var(--fk-primary-color, #0073aa);
+    
+    &__label {
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 12px;
+    }
+    
+    &__options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        &.is-horizontal {
+            flex-direction: row;
+        }
+
+        &.is-vertical {
+            flex-direction: column;
+        }
+    }
+}

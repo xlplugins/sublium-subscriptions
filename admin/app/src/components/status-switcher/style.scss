@@ -1,0 +1,9 @@
+
+.fk-status-switcher.fk-action-menu.fk-ellipsis-menu {
+    .fk-ellipsis-menu__toggle {
+       padding: 0 12px;
+       &, svg {
+           background: $white;
+       }
+   }
+}

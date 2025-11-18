@@ -1,0 +1,27 @@
+.fk-subscribers-preview {
+	&__body {
+		display: flex;
+		gap: 36px;
+		>div {
+			&:first-child {
+				width: 360px;
+			}
+			&:last-child {
+				width: calc(100% - 360px - 36px);
+			}
+		}
+	}
+	&__details-section {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 24px;
+		.is-full {
+			grid-column: 1/-1;
+		}
+	}
+	&__subscriptions-overview-content {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+	}
+}

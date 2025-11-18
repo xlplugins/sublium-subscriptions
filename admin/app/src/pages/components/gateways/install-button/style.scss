@@ -1,0 +1,6 @@
+.fk-button.fk-gateway-install-button {
+	&.show-brand-color.is-fkwcs_stripe {
+		background-color: $stripe-brand-color;
+		color: $white;
+	}
+}

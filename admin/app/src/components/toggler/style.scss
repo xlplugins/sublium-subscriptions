@@ -1,0 +1,65 @@
+.fk-toggler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 10px;
+  background: $table-grey;
+  border: 1px solid $border-color;
+  background-color: #F6F6F6;
+  height: 36px;
+
+  &.is-custom {
+    gap: 2px;
+
+    > span {
+      display: none;
+    }
+  }
+
+  .fk-button {
+    border-radius: 0;
+    padding: 0 12px;
+    justify-content: center;
+    color: $text-color-3;
+    min-width: max-content;
+    white-space: nowrap;
+    @include text-css(13px, 18px, 500);
+    background-color: #F6F6F6;
+    min-height: unset;
+    height: 100%;
+
+    &:first-child {
+      border-radius: 8px 0 0 8px;
+    }
+    &:last-child {
+      border-radius: 0 8px 8px 0;
+    }
+
+    &.is-selected, &.is-pressed {
+      border-radius: 8px !important;
+      color: var(--fkbe-primary-text);
+
+      &, &:focus, &:active {
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.20));
+        
+      }
+
+      background-color: $studio-white;
+    }
+  }
+
+  &.fk-secondary-toggler {
+    background: $white;
+    padding: 2px;
+    .fk-button {
+      background: $white;
+      box-shadow: none !important;
+      color: $text-color-2;
+      filter: none !important;
+      &.is-selected, &.is-pressed {
+        background-color: $blue-base-light;
+        color: $blue-base;
+      }
+    }
+  }
+}

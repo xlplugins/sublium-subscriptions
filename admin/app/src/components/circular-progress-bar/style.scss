@@ -1,0 +1,58 @@
+@keyframes growProgressBar {
+    0% { --pgPercentage: 0; }
+    100% { --pgPercentage: var(--value); }
+}
+
+@keyframes progress-bar-loading {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg);  }
+}
+  
+@property --pgPercentage {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+  
+.fk-circular-progress-bar__circle {
+    --size: 120px;
+    --bg: #dedfea;
+    --pgPercentage: var(--value);
+    animation: growProgressBar ease-out 8s infinite forwards;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: 
+      radial-gradient(closest-side, $white 80%, transparent 0 99.9%, $white 0),
+      conic-gradient(var(--pg-bar-color) calc(var(--pgPercentage) * 1%), var(--bg) 0)
+      ;
+    font-size: calc(var(--size) / 5);
+    color: var(--pg-bar-color);
+
+    &.is-danger {
+        animation: none;
+        background: $error-red;
+    }
+    &.is-complete {
+        animation: none;
+        background: var(--pg-bar-color);
+    }
+}
+  
+.fk-circular-progress-bar {
+    margin: 0 auto;
+    --size: 120px;
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+}
+
+.fk-circular-progress-bar__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 72px;
+}

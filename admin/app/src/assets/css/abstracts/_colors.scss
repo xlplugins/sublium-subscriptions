@@ -1,0 +1,166 @@
+$primary-color: #0073aa;
+$primary-color-light: #EBF2F6;
+
+$primary-text-color: #353030;
+$secondary-text-color: #82838e;
+
+$fallback-gutter: 24px;
+$fallback-gutter-large: 40px;
+$gutter: var(--main-gap);
+$gutter-large: var(--large-gap);
+$gray-700: #757575;
+$gray-100: #757575;
+
+$studio-white: #ffffff;
+$gap-vast: 44px;
+$gap-largest: 40px;
+$gap-larger: 36px;
+$gap-large: 24px;
+$gap: 16px;
+$gap-small: 12px;
+$gap-smaller: 8px;
+$gap-smallest: 4px;
+
+$border-radius: 8px;
+$border-radius-standard: 3px;
+
+// Header
+$header-height: 56px;
+
+// Sidebar
+$sidebar-width: 272px;
+
+// Stepper
+$step-width: 840px;
+
+// spacing variable
+$spacing: $gap;
+
+// Gutenberg variable overrides.
+$white: #ffffff;
+$black: #000000;
+
+// WordPress defaults
+$adminbar-height: 32px;
+$adminbar-height-mobile: 46px;
+
+// wp-admin colors
+$wp-admin-background: #f1f1f1;
+$wp-admin-sidebar: #24292d;
+
+$l-blue: #f6fcff;
+$l-blue1: #fafdff;
+
+$l-blue2: #f1f2f9;
+$l-blue3: #ebf2f6;
+
+$grey-light: #f1f1f1;
+$grey-light1: #fbfbfb;
+$grey-light2: #efeeee;
+$grey-light3: #f8f8f8;
+$grey-light4: #ebeff1;
+$table-grey: #f6f6f6;
+$green-light: #09b29c;
+$blue-base: #0073aa;
+$blue-base-2: #006da1;
+$blue-base-dark: #135e96;
+$blue-base-light: #EBF2F6;
+$upgrade-pro-clr: #5ba238;
+$fk-white: #ffffff;
+$grey-bg: #dedfea;
+$grey-bg-2: #dedede;
+
+$text-color-1: #000;
+$text-color-2: #353030;
+$text-color-3: #82838e;
+$border-color: #dedfea;
+$ghost-white: #F1F2F9;
+$magnolia-white: #ece9f1;
+$ghost-white-2: #F9F9FF;
+$fade-grey: #e2e4e7;
+$menu-height: 55px;
+$color-green: #6dbe45;
+$color-green-hover: #6dbe45;
+$blue-light: #f6fcff;
+$delete-red: #d72d1d;
+$mercury: #e7e7e7;
+$gray98: #fafafa;
+$gray46: #757575;
+$white-smoke: #F6F6F6;
+$dark-charcoal: #333333;
+$snow: #f9f9f9;
+$gray94: #f0f0f0;
+$gray-color-2: #ddd;
+$gray-color-3: #888;
+$gray-color-4: #666;
+$brown: #99752B;
+$stripe-brand-color: #635BFF;
+
+$brand-color: #09B29C;
+$brand-color-light: #DCF2ED;
+$brand-alter-color: #09B29C;
+// Muriel
+$muriel-box-shadow-1dp: 0 2px 1px -1px rgba(0, 0, 0, 0.2),
+	0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
+$muriel-box-shadow-6dp: 0 3px 5px rgba(0, 0, 0, 0.2),
+	0 1px 18px rgba(0, 0, 0, 0.12), 0 6px 10px rgba(0, 0, 0, 0.14);
+$muriel-box-shadow-8dp: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+	0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+
+$box-shadow: 0px 1px 16px rgba(0, 0, 0, 0.15);
+
+/** Font-Size */
+$font-size-standard: 13px;
+
+
+$warning-yellow: #FFC65C;
+$warning-yellow-light: #FEF7E8;
+
+$yellow: #b68f40;
+$yellow-light: #f8f1e1;
+
+$error-red: #E15334;
+$error-red-light: #FFE9E9;
+$alert-red: $error-red;
+$gray-700: #757575; // Meets 4.6:1 text contrast against white.
+$gray-100: #f0f0f0;
+$seashell:#FCF6EB;
+
+$wp-admin-sidebar: #24292d;
+
+$l-blue: #f6fcff;
+$grey-light: #f1f1f1;
+$grey-light1: #fbfbfb;
+$green-light: #6dbe45;
+
+$transparent: rgba(255, 255, 255, 0);
+
+$gray-text: $gray-700;
+$pause:#F6E9CF;
+// Gutenberg
+$button-hover: #fafafa;
+$button-hover-border: #999;
+$button-disabled: #a0a5aa;
+$button-disabled-border: #ddd;
+$button-focus-inner: #00435d;
+$button-focus-outer: #bfe7f3;
+$input-active-border: #00a0d2;
+$input-active-inner: $button-focus-inner;
+$input-active-outer: $button-focus-outer;
+
+// Bright colors
+$valid-green: #4ab866;
+$notice-yellow: #F5C452;
+$box-shadow-blue: #5b9dd9;
+$core-orange: #ca4a1f;
+
+$button: #f0f2f4;
+
+// Blues
+$core-blue-dark-900: #0071a1;
+
+$warning-yellow: #FFC65C;
+$warning-yellow-light: #FEF7E8;
+
+$error-red: #E15334;
+$error-red-light: #FFE9E9;

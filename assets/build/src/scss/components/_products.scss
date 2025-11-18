@@ -1,0 +1,296 @@
+// Product Components
+.sublium-product-section-wrapper {
+    margin-bottom: $spacing-xl;
+    
+    &:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: 0;
+    }
+}
+
+.sublium-product-list {
+    display: grid;
+    padding: $spacing-md;
+    border: 1px solid $border-color;
+    gap: $spacing-md;
+}
+
+.sublium-product-item {
+    @include flex-between;
+    flex-grow: $spacing-md;
+    height: max-content;
+}
+
+.sublium-product-details {
+    display: flex;
+    gap: $spacing-base;
+    width: 65%;
+    align-items: center;
+}
+
+.sublium-product-image {
+    border: 1px solid #c4c4c4;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    box-sizing: border-box;
+    align-self: flex-start;
+    display: flex;
+    
+    img {
+        max-height: 34px;
+        height: 100%;
+        width: 100%;
+        border-radius: 0;
+    }
+}
+
+.sublium-product-text {
+    @include flex-between;
+    width: 100%;
+    gap: $spacing-sm;
+    
+    .sublium-product-name {
+        color: $secondary-color;
+        font-size: $font-size-base;
+        line-height: $line-height-base;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .sublium-varaition {
+        font-size: $font-size-xs;
+        
+        .sublium-varaition-title {
+            color: $light-gray;
+        }
+        
+        .sublium-varaition-type {
+            color: $secondary-color;
+        }
+    }
+}
+
+.sublium-product-qty {
+    min-width: 60px;
+    @include flex-center;
+    font-size: $font-size-base;
+    color: $light-gray;
+    
+    &.sublium-no-border {
+        border: 0;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+.sublium-product-price {
+    font-size: $font-size-base;
+    color: #000;
+    @include flex-center;
+}
+
+// Product search and filtering
+.sublium-fks-search-bar {
+    display: flex;
+    margin-bottom: 20px;
+    position: relative;
+    
+    &.is-placeholder {
+        display: none;
+    }
+    
+    &:not(.is-placeholder) {
+        display: flex;
+    }
+    
+    .search-icon {
+        position: absolute;
+        left: $spacing-sm;
+        top: $spacing-sm;
+    }
+}
+
+.sublium-fks-search-input {
+    flex: 1;
+    padding: $spacing-sm $spacing-base $spacing-sm 32px;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    font-size: $font-size-base;
+    outline: none;
+}
+
+.sublium-fks-dropdown {
+    padding: $spacing-sm $spacing-base;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    background: white;
+    cursor: pointer;
+    margin-left: -2px;
+    outline: none;
+}
+
+.sublium-fks-product-list {
+    display: flex;
+    flex-direction: column;
+    
+    &.sub-item {
+        padding: 0 0 9px $spacing-lg;
+        width: calc(100% - #{$spacing-lg});
+    }
+}
+
+.sublium-fks-product-item {
+    display: flex;
+    align-items: center;
+    padding: $spacing-sm 0;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+}
+
+.sublium-fks-product-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 2px solid $border-color;
+    border-radius: 0;
+    min-width: 18px;
+    min-height: 18px;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    
+    &:focus {
+        outline: none;
+    }
+    
+    &:checked {
+        background-color: var(--sublium-theme-color-p);
+        position: relative;
+        border-color: var(--sublium-theme-color-p);
+        
+        &:after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 1px;
+            width: 4px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 1px 1px 0;
+            transform: rotate(45deg);
+        }
+    }
+}
+
+.sublium-fks-product-image {
+    width: 24px;
+    height: 24px;
+    background: #f0f0f0;
+}
+
+.sublium-fks-product-info {
+    flex: 1;
+    font-size: $font-size-base;
+    color: $secondary-color;
+}
+
+.sublium-fks-product-name {
+    font-size: $font-size-base;
+    color: #333;
+}
+
+.sublium-fks-product-price {
+    font-size: $font-size-base;
+    color: $secondary-color;
+}
+
+.sublium-fks-sub-item {
+    margin-left: 30px;
+}
+
+// Empty state
+.sublium-fks-product-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 56px 0;
+    font-size: $font-size-sm;
+    line-height: $line-height-base;
+}
+
+// Product wrap for manage product modal
+.sublium-product-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-lg;
+    padding-bottom: $spacing-lg;
+    margin-bottom: $spacing-lg;
+    border-bottom: 1px solid $border-color;
+    
+    .sublium-product-item {
+        flex-wrap: wrap;
+        row-gap: $spacing-base;
+        
+        label {
+            width: 100%;
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+        }
+    }
+}
+
+// Delete product link
+a.sublium-delete-product {
+    border: 0;
+    padding: 0;
+    color: $secondary-color;
+    font-size: $font-size-md;
+    margin-left: $spacing-sm;
+    
+    span {
+        font-size: inherit;
+    }
+}
+
+// Responsive product styles
+@include mobile {
+    .sublium-product-text {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .sublium-product-item {
+        flex-wrap: wrap;
+    }
+    
+    .sublium-product-details {
+        width: auto;
+        gap: $spacing-base;
+        max-width: 190px;
+    }
+    
+    .sublium-manage-product .sublium-product-qty {
+        order: 1;
+        margin-left: 34px;
+    }
+    
+    .sublium-product-wrap {
+        grid-template-columns: 1fr;
+    }
+    
+    a.sublium-delete-product {
+        padding: 0;
+    }
+    
+    .sublium-fks-search-input {
+        width: 100%;
+    }
+    
+    .sublium-skip-modal .sublium-product-details {
+        max-width: 220px;
+    }
+}

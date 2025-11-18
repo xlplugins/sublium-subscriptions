@@ -1,0 +1,108 @@
+body {
+	.fk--tag {
+		box-sizing: border-box;
+		padding: 4px 8px;
+		background-color: $grey-light4;
+		border-radius: 23px;
+		font-weight: 500;
+		font-size: 12px;
+		line-height: 12px;
+		color: $text-color-2;
+		transition: background-color 0.3s;
+		display: inline-flex;
+		align-items: center;
+		gap: 0;
+		white-space: nowrap;
+		width: min-content;
+		min-height: 20px;
+		height: 20px;
+		&.br-4 {
+			border-radius: 4px;
+		}
+		&.is-md {
+			min-height: 24px;
+		    height: 24px;
+		}
+		&.is-lg {
+			min-height: 28px;
+		    height: 28px;
+		}
+		&.is-sm {
+			min-height: 16px;
+		    height: 16px;
+			padding: 0 8px;
+		}
+		&.has-border {
+			border: 1px solid $grey-bg;
+			padding: 4px 12px;
+		}
+		&.is-primary, &.is-primary * {
+			color: $blue-base;
+			background-color: $l-blue3;
+		}
+		&.is-primary-filled, &.is-primary-filled * {
+			background-color: $blue-base;
+			color: $studio-white;
+		}
+		&.is-secondary, &.is-secondary * {
+			color: $white;
+			background-color: $blue-base;
+		}
+		&.is-tertiary, &.is-tertiary * {
+			color: $text-color-3;
+			background-color: $grey-bg;
+		}
+		&.is-warning, &.is-warning * {
+			color: $brown;
+			background-color: $warning-yellow-light;
+		}
+		&.is-warning-filled, &.is-warning-filled * {
+			color: $text-color-2;
+			background-color: $warning-yellow;
+		}
+		&.is-success, &.is-success * {
+			color: $brand-color;
+			background-color: $brand-color-light;
+		}
+		&.is-success-filled, &.is-success-filled * {
+			color: $white;
+			background-color: $brand-color;
+		}
+		&.is-danger, &.is-danger * {
+			background-color: $error-red-light;
+			color: $error-red;
+		}
+		&.is-brown, &.is-brown * {
+			background-color: $brown;
+			color: $white;
+		}
+		&.is-black, &.is-black * {
+			background-color: $text-color-2;
+			color: $white;
+		}
+		&.is-white, &.is-white * {
+			background-color: $white;
+			color: $text-color-2;
+		}
+		&.pro-tag {
+			padding: 2px;
+			background-color: $warning-yellow;
+			height: 20px !important;
+			&.bg-dark {
+				background-color: $text-color-2;
+			}
+			&.size-16 {
+				min-height: 16px !important;
+				svg {
+					height: 12px;
+					width: 12px;
+				}
+			}
+		}
+		&.has-remove {
+			padding-right: 4px;
+			height: 24px;
+			gap: 8px;
+		}
+	}
+}

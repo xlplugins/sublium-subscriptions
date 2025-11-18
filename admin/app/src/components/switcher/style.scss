@@ -1,0 +1,25 @@
+.fk-switcher {
+	border-radius: 23px;
+	padding: 1px;
+	position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+	.fk-switcher-item {
+		@include text-css(11px, 16px, 500);
+		padding: 5px 16px;
+		&.is-selected {
+			color: $studio-white;
+		}
+	}
+	.fk-switcher-slide {
+		position: absolute;
+		left: 1px;
+		background: $text-color-2;
+		width: 0;
+		height: 100%;
+		z-index: -1;
+		border-radius: 33px;
+		transition: all 0.3s;
+	}
+}

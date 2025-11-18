@@ -1,0 +1,89 @@
+.fk-search-inner-wrap {
+	position: relative;
+	height: 36px;
+	.fk--search-icon {
+		left: 12px;
+	}
+	.fk--remove-icon {
+		cursor: pointer;
+	}
+	.fk-loading {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		z-index: 1;
+	}
+	.fk--remove-icon,
+	.fk--loading-ring {
+		right: 12px;
+	}
+	.fk--remove-icon,
+	.fk--search-icon,
+	.fk--loading-ring {
+		position: absolute;
+		top: 50%;
+		transform: translate(0, -50%);
+		z-index: 1;
+		svg {
+			vertical-align: middle;
+		}
+	}
+
+	.fk-text-control-wrap input[type="text"] {
+		border: 1px solid $grey-bg;
+		border-radius: 8px;
+		height: 36px;
+		min-width: 240px;
+		padding: 10px 40px;
+		width: 240px;
+		@include text-css(13px, 16px, 400);
+		z-index: 1;
+		&:focus {
+			box-shadow: 0 0 0 1px $blue-base;
+			border: 1px solid $blue-base;
+		}
+	}
+
+	.components-base-control.is-disabled input[type="text"] {
+		border: 1px solid $border-color;
+		background: $white-smoke;
+		pointer-events: none;
+	}
+
+	.components-base-control.has-error input[type="text"] {
+		border: 1px solid $error-red;
+	}
+
+	.error-text {
+		@include text-css(12px, 16px, 400);
+		color: $error-red;
+		margin-top: 4px;
+	}
+
+	.is-locked {
+		cursor: not-allowed;
+		input[type="text"] {
+			background: $white-smoke;
+			pointer-events: none;
+		}
+	}
+}
+
+.fk--search-result-count {
+	@include text-css(13px, 20px, 400);
+	margin-top: 16px;
+}
+
+body.rtl {
+	.fk-search-inner-wrap {
+		.fk--remove-icon,
+		.fk--loading-ring {
+			right: auto;
+			left: 12px;
+		}
+		.fk--search-icon {
+			left: unset;
+			right: 12px;
+		}
+	}
+}

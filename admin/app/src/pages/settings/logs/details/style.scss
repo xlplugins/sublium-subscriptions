@@ -1,0 +1,17 @@
+.fk-logs-details {
+    .fk-page-header-wrapper {
+        top: 32px;
+    }
+    &__content {
+        font-family: monospace;
+        padding: 20px 0px;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        font-size: 13px;
+        line-height: 20px;
+        color: #3C434A;
+        max-height: 600px;
+        min-height: 600px;
+        overflow-y: auto;
+    }
+}

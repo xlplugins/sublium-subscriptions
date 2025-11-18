@@ -1,0 +1,129 @@
+.fk-edit-notification-template {
+	.fk-edit-notification-template__header {
+		position: sticky;
+		top: 32px;
+		background: $white;
+		z-index: 9989;
+		padding: 16px 0;
+		margin: -16px 0 0;
+	}
+	.fk-template-card {
+		border: 1px solid $border-color;
+		border-radius: 12px;
+		max-width: 768px;
+		margin: auto;
+		margin-top: 32px;
+		.fk-template-card-header {
+			height: 38px;
+			margin: 0;
+			padding: 8px 24px;
+			background-color: #f1f2f9;
+			border-radius: 12px 12px 0 0;
+			box-sizing: border-box;
+			@include text-css(15px, 20px, 500);
+		}
+		.fk-card  {
+			box-shadow: none;
+			margin: 0;
+			.fk-card-body {
+				padding-inline: 24px;
+			}
+			.fk-c-campaign-email {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				row-gap: 24px;
+				> div {
+					width: calc(50% - 12px);
+					&:first-child {
+						width: 100%;
+					}
+				}
+			}
+		}
+		label {
+			margin-bottom: 4px;
+			font-weight: 500;
+		}
+		.fk_clear_20,
+		.fk_clear_16 {
+			display: none;
+		}
+		.fk-email-editor-wrap {
+			.fk-card  {
+				padding-top: 0;
+				border-radius: 0 0 12px 12px;
+			}
+		}
+		.fk-template-card-actions {
+			padding: 0 24px 24px;
+			.fk-placeholder-temp {
+				width: 90px !important;
+				margin: 0 !important;
+			}
+		}
+		.components-base-control__field {
+			margin-bottom: 0;
+		}
+		.components-base-control__help {
+			margin: 4px 0 0;
+		}
+    .fk-template-error {
+      padding: 24px 24px 0;
+    }
+		&.fk-template-placeholder {
+			.fk-card-body {
+				padding: 0;
+			}
+			.fk-placeholder-temp {
+				width: 100%;
+				height: 15px;
+				margin: 15px 0;
+
+				&.fk-small {
+					width: 250px;
+					margin: 0;
+				}
+
+				&.fk-medium {
+					width: 400px;
+					margin: 0;
+				}
+
+				&.fk-button {
+					width: 150px;
+				}
+			}
+
+			.fk-editor-placeholder {
+				width: 100%;
+				//border: 15px solid #cacacab3;
+				background-color: #d8d8d8b3;
+				height: 356px;
+				margin: 20px 0;
+			}
+
+			.fk-btn-section {
+				display: flex;
+				flex-direction: row;
+				gap: 10px;
+				justify-content: flex-start;
+
+				.fk-btn {
+					width: 100px;
+					height: 30px;
+					margin-bottom: 0;
+					margin-right: 5px;
+
+					&.fk-h-zero {
+						height: 0;
+					}
+
+					&.btn-small {
+						width: 30px;
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,282 @@
+// Subscription Info Layout
+.sublium-subscription-info {
+    position: relative;
+    @include flex-between;
+    padding-bottom: $spacing-base;
+    
+    .sublium-left-sec > h2 {
+        @include flex-center;
+        gap: $spacing-sm;
+        font-size: $font-size-xl;
+        line-height: $line-height-lg;
+        font-weight: $font-weight-medium;
+        border: 0;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .sublium-right-sec {
+        @include flex-center;
+        gap: $spacing-sm;
+        height: fit-content;
+        flex-wrap: wrap;
+        
+        > ul {
+            display: flex;
+        }
+    }
+    
+    .sublium-duration {
+        font-size: $font-size-base;
+        margin: 0;
+    }
+}
+
+// Info grid layout
+.sublium-info-grid {
+    display: flex;
+    flex-direction: column;
+    padding: $spacing-md 0 $spacing-xl;
+    border-top: 1px solid $border-color;
+    gap: $spacing-md;
+    
+    .sublium-row-wrap {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(172px, 1fr));
+    }
+    
+    .sublium-address-title {
+        color: $light-gray;
+        font-size: $font-size-base;
+        margin: 0 0 4px 0;
+    }
+    
+    .sublium-address-line {
+        color: $secondary-color;
+        font-size: $font-size-base;
+        margin: 0;
+    }
+}
+
+// Next order section
+.sublium-next-order {
+    font-size: $font-size-base;
+    color: $secondary-color;
+    padding: $spacing-md;
+    border: 1px solid $border-color;
+    border-top: 0;
+    @include flex-between;
+    background: #fff;
+    
+    .sublium-light {
+        color: $light-gray;
+    }
+    
+    .sublium-order-details,
+    .sublium-order-total {
+        width: 50%;
+        line-height: $line-height-base;
+    }
+    
+    .sublium-order-details {
+        p {
+            display: flex;
+            gap: $spacing-lg;
+            margin: 0;
+            
+            &:first-child {
+                margin-bottom: 4px;
+            }
+            
+            a {
+                color: var(--sublium-theme-color-p);
+                text-decoration: none;
+                font-weight: $font-weight-semibold;
+            }
+        }
+        
+        ul {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+    }
+}
+
+.sublium-order-total {
+    text-align: right;
+    
+    p:first-child {
+        margin-bottom: 4px;
+    }
+    
+    .dashicons {
+        font-size: $font-size-base;
+        position: relative;
+        line-height: 1.5;
+        
+        .sublium-tooltip {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            font-family: Roboto, sans-serif;
+            position: absolute;
+            background: $secondary-color;
+            border-radius: $border-radius-md;
+            padding: 6px $spacing-sm;
+            color: #fff;
+            font-size: $font-size-xs;
+            bottom: 22px;
+            width: 220px;
+            right: 0;
+            
+            .sublium-product-table p {
+                @include flex-between;
+                gap: $spacing-sm;
+                margin: 4px 0;
+                
+                &:last-child {
+                    border-top: 1px solid $light-gray;
+                    padding-top: 6px;
+                    margin-top: $spacing-sm;
+                }
+            }
+        }
+        
+        &:hover .sublium-tooltip {
+            display: block;
+            animation: slideUp 0.3s ease forwards;
+        }
+    }
+}
+
+// Actions section
+.sublium-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    
+    ul {
+        display: flex;
+        gap: $spacing-base;
+    }
+}
+
+// Responsive subscription info
+@include mobile {
+    .sublium-subscription-info {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: $spacing-base;
+        
+        h2 {
+            font-size: $font-size-md;
+        }
+    }
+    
+    .sublium-info-grid {
+        gap: $spacing-base;
+        padding: $spacing-base 0 $spacing-lg;
+        
+        .sublium-row-wrap {
+            gap: $spacing-base;
+        }
+    }
+    
+    .sublium-order-details ul {
+        flex-wrap: wrap;
+        row-gap: 6px;
+        
+        li:first-child {
+            width: 100%;
+        }
+    }
+    
+    .sublium-next-order {
+        flex-direction: column;
+        gap: $spacing-md;
+        
+        .sublium-order-details,
+        .sublium-order-total {
+            width: 100%;
+            text-align: left;
+        }
+        
+        .sublium-order-total .dashicons .sublium-tooltip {
+            left: -40px;
+            right: auto;
+        }
+    }
+    
+    .sublium-actions ul {
+        gap: $spacing-sm;
+    }
+}
+
+// Subscription Action Buttons
+.sublium-subscription-info .sublium-right-sec a,
+.sublium-actions a {
+    text-decoration: none;
+    color: var(--sublium-theme-color-p);
+    font-size: $font-size-base;
+    padding: 6px $spacing-base;
+    border: 1px solid var(--sublium-theme-color-p);
+    font-weight: $font-weight-semibold;
+    background: transparent;
+    cursor: pointer;
+    min-width: auto;
+    width: fit-content;
+    text-align: center;
+    box-sizing: border-box;
+    max-height: 30px;
+    min-height: 30px;
+    line-height: 1.2;
+    transition: $transition-base;
+    
+    &:focus {
+        outline-color: transparent !important;
+    }
+    
+    &:hover {
+        background: rgba(var(--sublium-theme-color-p-rgb), 0.07);
+    }
+}
+
+.sublium-btn-ellipsis {
+    padding: 4px 6px !important;
+    max-width: 30px;
+    @include flex-center;
+    
+    .dashicons {
+        font-size: 10px;
+        width: 1px;
+        height: auto;
+        margin-top: -6px;
+    }
+    >svg path {
+        fill: var(--sublium-theme-color-p);
+    }
+}
+
+.sublium-transaction-history {
+    &.sublium-expanding {
+        border-radius: 0;
+    }
+    .sublium-accordion-header.sublium-expanding {
+        background: #ffffff;
+    }
+}
+// Responsive Button Styles
+@include mobile {
+    .sublium-subscription-info .sublium-right-sec a,
+    .sublium-actions a {
+        padding: 5px $spacing-base;
+        line-height: 1.4;
+    }
+    
+    .sublium-actions ul {
+        gap: $spacing-sm;
+    }
+}

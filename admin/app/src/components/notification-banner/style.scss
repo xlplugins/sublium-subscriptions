@@ -1,0 +1,57 @@
+.fk-notification-banner {
+	background: $ghost-white;
+	position: relative;
+	margin: 16px 24px 0;
+
+	&__content {
+		flex: 1;
+		position: relative;
+	}
+	&.is-placeholder {
+		background: $white;
+		border: 1px solid $border-color;
+	}
+
+	.fk-learn-more-button {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: $text-color-2;
+		padding: 6px 0;
+	}
+
+	&__close {
+		position: absolute;
+		right: 16px;
+		top: 16px;
+	}
+
+	&__navigation {
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	// Default notification styles
+	&--default {
+		background: $ghost-white;
+	}
+
+	// Error notification styles
+	&--error {
+		background: $error-red-light;
+
+		.fk-primary-button {
+			background: $error-red;
+			color: #fff;
+			border: none;
+
+			&:hover {
+				background: darken($error-red, 5%);
+			}
+		}
+	}
+}

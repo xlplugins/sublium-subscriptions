@@ -1,0 +1,41 @@
+.fk-delta{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 20px;
+    color: #82838e;
+    &.is-reverse {
+        &.is-success {
+            color: $error-red;
+            svg path {
+                fill: $error-red;
+            }
+        }
+        &.is-danger {
+            color: $brand-color;
+            svg {
+                path {
+                    fill: $brand-color;
+                }
+            }
+        }
+    }
+	&.is-success {
+        color: $brand-color;
+        svg path {
+            fill: $brand-color;
+        }
+    }
+    &.is-danger {
+        color: $error-red;
+        svg {
+            transform: rotate(90deg);
+            path {
+                fill: $error-red;
+            }
+        }
+    }
+}

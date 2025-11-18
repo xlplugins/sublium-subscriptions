@@ -1,0 +1,24 @@
+.fk-action-menu.fk-ellipsis-menu {
+	min-height: 36px;
+	.fk-ellipsis-menu__toggle {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		gap: 8px;
+		padding: 0 16px;
+		border: 1px solid $border-color;
+		min-height: 36px;
+		background: $button-hover;
+		border-radius: $border-radius;
+		@include text-css(15px, 20px, 500);
+        span {
+            word-break: normal;
+        }
+		svg {
+			background: $white !important;
+		}
+	}
+}
+.fk-action-menu__dropdown {
+	overflow: hidden !important;
+}

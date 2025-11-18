@@ -1,0 +1,170 @@
+.ql-snow {
+	.ql-picker {
+		&.ql-size {
+			.ql-picker-label,
+			.ql-picker-item {
+				&::before {
+					content: attr(data-value) !important;
+				}
+			}
+		}
+		&.ql-color {
+			.ql-picker-options {
+				.ql-picker-item {
+					&[data-value] {
+						background-color: attr(data-value) !important;
+					}
+				}
+			}
+		}
+	}
+}
+
+.quill > .ql-container > .ql-editor.ql-blank::before {
+	color: $text-color-3;
+	@include text-css(13px, 20px, 400);
+	font-style: normal;
+}
+
+.fk-text-editor-wrap {
+	&.fk-text-editor-gray {
+		position: relative;
+
+		&.fk-w-480 {
+			width: 480px;
+		}
+
+		.fk-text-editor {
+			background-color: $ghost-white;
+			.ql-toolbar {
+				position: absolute;
+				bottom: 12px;
+				border: 0;
+				padding: 0 8px;
+				z-index: 1;
+			}
+			.ql-editor {
+				padding-top: 0;
+			}
+		}
+		.fk-action-btn {
+			position: absolute;
+			right: 20px;
+			bottom: 12px;
+			border-radius: 8px;
+			background: $text-color-2;
+			height: 24px;
+			width: 24px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			cursor: pointer;
+			&.is-disabled {
+				background: $text-color-3;
+			}
+		}
+		.fk-cancel-btn {
+			position: absolute;
+			right: 20px;
+			top: 12px;
+			cursor: pointer;
+		}
+	}
+
+	.fk-text-editor {
+		padding: 0;
+		border: 1px solid $border-color !important;
+		border-radius: 8px;
+		width: calc(100% - 2px);
+		height: var(--text-editor-size);
+
+		.ql-toolbar {
+			border-radius: 0;
+			border: 0;
+			border-bottom: 1px solid $border-color;
+
+			.ql-picker-label {
+				border-radius: 4px;
+				border: 1px solid $border-color;
+			}
+		}
+
+		.ql-container {
+			border: 0;
+		}
+
+		.ql-container {
+			height: auto !important;
+		}
+
+		.ql-editor {
+			height: calc(var(--text-editor-size) - 42px) !important;
+		}
+
+		.ql-toolbar.ql-snow .ql-formats {
+			display: inline-flex;
+			gap: 6px;
+			margin-right: 0;
+		}
+
+		.ql-snow.ql-toolbar button {
+			border-radius: 8px;
+			&:hover, &.ql-active {
+				background: $text-color-3;
+	
+				.ql-stroke, .ql-fill {
+					stroke: $white;
+				}
+			}
+			.ql-fill {
+				fill: $text-color-3;
+			}
+			.ql-stroke {
+				stroke: $text-color-3;
+			}
+		}
+	}
+
+	&.fk-inline-wrap {
+		display: flex;
+
+		label {
+			min-width: 96px;
+		}
+	}
+	&.fk-inline-input-error {
+		.fk-text-editor {
+			border: 1px solid #e15334;
+			box-shadow: 0 0 0 1px #e15334 !important;
+		}
+	}
+	.ql-formats {
+		.fk-select-control {
+			width: 100px;
+			.components-base-control {
+				min-height: 24px;
+				height: 24px;
+				border-radius: 4px;
+				min-width: unset;
+				width: unset;
+				.fk-select-control__control-input {
+					height: 22px;
+					@include text-css(12px, 16px, 400);
+				}
+			}
+		}
+		.fk-color-picker-field-inner .components-dropdown {
+			height: unset;
+			.components-dropdown__toggle {
+				width: unset;
+			}
+		}
+		.fk-color-indicator-wrap {
+			all: unset;
+			cursor: pointer;
+		}
+		.fk-color-picker {
+			height: 24px;
+		}
+	}
+}

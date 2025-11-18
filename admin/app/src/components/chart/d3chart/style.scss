@@ -1,0 +1,297 @@
+/**
+ * Internal Dependencies
+ */
+@import "./legend.scss";
+
+.fk-chart-body-row .d3-chart__container {
+	width: calc(100% - 320px);
+}
+
+.d3-chart__container {
+	position: relative;
+	width: 100%;
+	height: 100%;
+
+	svg {
+		overflow: visible;
+	}
+
+	.d3-chart__empty-message {
+		align-items: center;
+		bottom: 0;
+		color: $gray-700;
+		display: flex;
+		font-size: 18px;
+		font-weight: bold;
+		justify-content: center;
+		left: 0;
+		line-height: 1.5;
+		margin: 0 auto;
+		max-width: 50%;
+		padding-bottom: 48px;
+		pointer-events: none;
+		position: absolute;
+		right: 0;
+		top: 0;
+		text-align: center;
+
+		@include breakpoint("<782px") {
+			font-size: 13px;
+		}
+	}
+
+	.d3-chart__tooltip {
+		border: 1px solid $grey-bg;
+		position: absolute;
+		display: flex;
+		min-width: 192px;
+		height: auto;
+		background-color: $studio-white;
+		text-align: left;
+		box-shadow: 0px 0px 8px rgba(50, 50, 71, 0.08),
+			0px 4px 16px rgba(50, 50, 71, 0.06);
+		flex-direction: column;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		pointer-events: none;
+		visibility: hidden;
+		z-index: 1;
+		border-radius: 8px;
+		padding: 0;
+
+		@include breakpoint("<600px") {
+			min-width: auto;
+			width: calc(100% - #{$gap-large * 2});
+		}
+
+		h4 {
+			text-align: left;
+			line-height: 18px;
+			width: 100%;
+			text-transform: uppercase;
+			font-size: 11px;
+			color: $gray-700;
+			margin-top: 0;
+		}
+
+		ul {
+			list-style: none;
+			margin-bottom: 2px;
+			margin-top: 2px;
+			font-size: 14px;
+
+			li {
+				display: flex;
+				flex-direction: row;
+				flex-wrap: nowrap;
+				justify-content: flex-start;
+				align-items: center;
+
+				&.key-row {
+					display: flex;
+					flex-direction: row;
+					justify-content: space-between;
+					width: 100%;
+
+					.key-container {
+						width: 100%;
+						min-width: 100px;
+
+						.key-color {
+							display: inline-block;
+							width: 16px;
+							height: 16px;
+							margin-right: 8px;
+						}
+
+						.key-key {
+							margin-right: 6px;
+						}
+					}
+
+					.key-value {
+						font-weight: 600;
+					}
+				}
+			}
+		}
+	}
+
+	.bargroup {
+		&rect {
+			shape-rendering: crispEdges;
+		}
+	}
+
+	.grid {
+		.tick {
+			line {
+				stroke: $magnolia-white;
+				stroke-width: 1;
+				shape-rendering: crispEdges;
+			}
+
+			&:first-child {
+				line {
+					stroke: $magnolia-white;
+				}
+			}
+		}
+	}
+
+	.tick {
+		padding-top: 10px;
+		stroke-width: 0;
+		text {
+			color: $text-color-3;
+			font-weight: 400;
+			font-size: 12px;
+			line-height: 22px;
+		}
+	}
+
+	.y-axis {
+		text-anchor: start;
+
+		&.tick {
+			&text {
+				fill: $gray-700;
+			}
+		}
+	}
+
+	.y-axis,
+	.axis-month {
+		.tick text {
+			@include text-css(12px, 16px, 400);
+		}
+	}
+
+	.focus-grid {
+		line {
+			stroke: $text-color-3;
+			stroke-width: 1px;
+			stroke-dasharray: 5, 5;
+		}
+	}
+
+	.barfocus {
+		fill: rgba(0, 0, 0, 0.1);
+	}
+	.circle {
+		box-shadow: 0px 2.66667px 2.66667px rgba(50, 50, 71, 0.06),
+			0px 2.66667px 5.33333px rgba(50, 50, 71, 0.06);
+	}
+	.slice-value {
+		font-weight: 500;
+		font-size: 11px;
+		line-height: 20px;
+		cursor: default;
+	}
+}
+
+html[dir="rtl"] {
+	.d3-chart__container {
+		.d3-chart__tooltip {
+			h4 {
+				text-align: right;
+			}
+			ul {
+				li.key-row {
+					text-align: right;
+					.key-container {
+						.key-color {
+							margin-left: 8px;
+							margin-right: 0;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+.d3-donut-tip, .d3-label-bar-tip {
+	pointer-events: none;
+	position: absolute;
+	z-index: 9999;
+	width: 156px;
+	max-width: 156px;
+	overflow: hidden;
+	padding: 8px;
+	@include text-css(12px, 16px, 400);
+	color: rgb(255, 255, 255);
+	background: rgba(53, 48, 48);
+	border-radius: 4px;
+}
+
+.fk-chart-tooltip-wrap {
+	.fk-chart-tooltip-body {
+		padding: 12px;
+		.fk-chart-tooltip-value {
+			@include text-css(18px, 28px, 500);
+		}
+		.fk-chart-tooltip-sec-values {
+			display: flex;
+			justify-content: space-between;
+			margin: 4px 0 -6px;
+			gap: 24px;
+			.label {
+				color: $text-color-3;
+				@include text-css(12px, 16px, 400);
+			}
+			.value {
+				color: $text-color-2;
+				@include text-css(13px, 20px, 400);
+			}
+		}
+		.fk-chart-tooltip-multi-val {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			> div {
+				display: flex;
+				gap: 8px;
+				align-items: center;
+				.color {
+					height: 12px;
+					width: 12px;
+					border-radius: 2px;
+				}
+				.label {
+					color: $text-color-2;
+				}
+			}
+			.value {
+				@include text-css(15px, 24px, 500);
+			}
+		}
+	}
+	.fk-chart-tooltip-footer {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		background: $ghost-white;
+		padding: 9px 12px;
+		border-radius: 0 0 8px 8px;
+		> div {
+			color: $text-color-3;
+			font-weight: 400;
+			font-size: 12px;
+			line-height: 12px;
+		}
+	}
+	&.label-bar-tooltip {
+		background: $text-color-2;
+		color: $white;
+		padding: 8px 12px;
+		border-radius: 8px;
+
+		.fk-chart-tooltip-value{
+			@include text-css(12px, 16px, 400);
+		}
+	}
+	&.fk-chart-tooltip-generated {
+		width: 248px;
+	}
+}

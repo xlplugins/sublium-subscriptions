@@ -1,0 +1,41 @@
+// Button Components
+.sublium-btn {
+    @include button-base;
+    
+    .sublium-loading-ring {
+        position: absolute;
+    }
+    
+    &.sublium-btn-primary {
+        @include button-primary;
+    }
+    
+    &.sublium-btn-secondary {
+        @include button-secondary;
+    }
+    
+    &.sublium-btn-danger {
+        @include button-danger;
+    }
+    
+    &.sublium-btn-cancel {
+        color: $secondary-color;
+        background: #fff;
+    }
+    
+    &.sublium-btn-green {
+        color: #fff;
+        background: $success-color;
+    }
+    
+    &.is-disabled {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+    
+    &.is-full-width {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+

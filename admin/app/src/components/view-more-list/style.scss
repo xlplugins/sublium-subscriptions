@@ -1,0 +1,24 @@
+.fk-view-more-list {
+	text-align: left;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	justify-content: flex-start;
+    max-width: 360px;
+  .fk-view-more-list-item{
+    &.is-tag {
+      color: $text-color-2;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: $grey-light4;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 12px;
+      a {
+        text-decoration: none;
+      }
+    }
+  }
+}

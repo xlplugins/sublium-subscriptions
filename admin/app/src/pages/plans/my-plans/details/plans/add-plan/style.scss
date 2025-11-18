@@ -1,0 +1,62 @@
+.fk-add-plan-modal {
+	.fk-form form,
+	.accordion-inner {
+		display: flex;
+		row-gap: 16px;
+		column-gap: 8px;
+		flex-wrap: wrap;
+		.form-group {
+			margin: 0 !important;
+			width: 100%;
+            &.is-half {
+                width: calc(50% - 4px);
+                .fk-text-control-inline.fk-with-prefix input {
+                    min-width: unset;
+                }
+            }
+			&.is-inline {
+				.fk-toggle__inner {
+					justify-content: flex-end;
+				}
+			}
+			&__label {
+				line-height: 20px;
+				font-weight: 500;
+				width: auto;
+			}
+            .hint {
+                margin-bottom: 0;
+            }
+            label {
+                font-weight: 500;
+            }
+			.fk-with-suffix {
+				input {
+					min-width: auto;
+				}
+			}
+			.fk-input-wrapper .fk-select-control__control, .fk-input-wrapper .fk-text-control-inline, .hint .fk-select-control__control, .hint .fk-text-control-inline {
+				min-width: unset;
+				width: 100%;
+			}
+		}
+		.fk-form__info {
+			white-space: nowrap;
+		}
+	}
+	.fk-form__html-label-control {
+		&__content {
+			width: 100%;
+		}
+	}
+	.fk-accordian-list {
+		width: 100%;
+
+		.fk-c-s-collapsible.fk-accordion-opened .fk-accordion-content .accordion-inner {
+			padding: 16px 12px;
+		}
+        .fk-c-s-heading {
+            background: $white-smoke;
+        }
+	}
+}

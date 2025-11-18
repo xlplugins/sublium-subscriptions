@@ -1,0 +1,62 @@
+// Accordion Components
+.sublium-accordion {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    overflow: hidden;
+    margin-bottom: 10px;
+    transition: max-height $transition-base, padding $transition-base;
+    
+    &.sublium-expanding {
+        // Parent accordion styles when expanded
+        overflow: visible;
+    }
+}
+
+.sublium-accordion-header {
+    background-color: #fff;
+    color: $secondary-color;
+    padding: $spacing-md $spacing-lg;
+    cursor: pointer;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-base;
+    transition: background-color $transition-base;
+    
+    &.sublium-expanding {
+        background: $border-color;
+    }
+    
+    .dashicons {
+        float: right;
+        transition: transform $transition-base;
+        
+        &.rotate-180 {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+.sublium-accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    background: #fff;
+    transition: max-height $transition-base;
+    
+    &.sublium-expanding {
+        max-height: 2000px;
+        overflow: visible;
+        transition: max-height $transition-base;
+    }
+    
+    &.sublium-collapsing {
+        overflow: visible;
+        transition: max-height $transition-base;
+    }
+}
+
+// Responsive Accordion
+@include mobile {
+    .sublium-accordion-header {
+        padding: 14px $spacing-md;
+    }
+}

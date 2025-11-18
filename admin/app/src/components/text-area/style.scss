@@ -1,0 +1,74 @@
+
+//TextArea
+.fk-textarea-control-wrap{
+    textarea{
+        padding: 8px 12px;
+        min-width: 240px;
+        width: 100%;
+        min-height: 86px;
+        font-size: 13px;
+        line-height: 20px;
+        color: $primary-text-color;
+        font-weight: 400;
+        border-radius: 8px;
+        border: 1px solid $border-color;
+        margin: 0;
+        resize: none;
+        
+        &:disabled{
+            background: $white-smoke;
+        }
+        &:focus{
+            border-color: $primary-color;
+            box-shadow: 0 0 0 1px $primary-color;
+        }
+    }
+    &.fk-input-error{
+        textarea{
+            border-color: $error-red;
+            box-shadow: 0 0 0 1px $error-red;
+        }
+        .fk-textarea-control{
+            border-color: $error-red!important;
+        }
+    }
+    .fk-input-helptext{
+        color:$secondary-text-color;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 16px;
+        margin-top: 4px;
+    }
+    .fk-textarea-control-inline{
+        display: flex;
+        align-items: center;
+        .fk-textarea-control{
+            height: 36px;
+            border: 1px solid $border-color;
+            border-radius: 8px;
+            padding: 4px;
+            background: $studio-white;
+            &.fk-textarea-control-prefix{
+                border-radius: 8px 0 0 8px;
+                border-right:0px;
+                overflow: hidden;
+            }
+            &.fk-textarea-control-suffix{
+                border-radius: 0 8px 8px 0;
+                border-left:0px;
+                overflow: hidden;
+            }      
+        }
+    &.fk-with-prefix.fk-with-suffix input{
+        border-radius: 0;
+    } 
+    &.fk-with-prefix input{
+        border-radius: 0 8px 8px 0;
+    }
+    &.fk-with-suffix input{
+        border-radius: 8px 0 0 8px;
+    }
+    
+    }    
+}

@@ -1,0 +1,78 @@
+.fk-plan-skins {
+	margin-top: 1px;
+	.fk-plan-skins-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 330px);
+		gap: 24px;
+		margin-left: 1px;
+		.fk-plan-skin-item {
+			border: 1px solid $border-color;
+			border-radius: 12px;
+			position: relative;
+			padding: 16px;
+			cursor: pointer;
+			transition: all 0.3s;
+			&.is-active {
+				border-color: $blue-base;
+				outline: 1px solid $blue-base;
+			}
+			.fk-skin-active-badge {
+				position: absolute;
+				top: -10px;
+				left: 24px;
+			}
+		}
+	}
+}
+
+.fk-edit-skin-modal {
+	.fk-edit-skin-tabs-wrap {
+		position: sticky;
+		top: 0;
+		background: $studio-white;
+		z-index: 9989;
+		padding: 16px 0;
+		margin-bottom: -16px;
+	}
+	.fk-edit-skin-editor {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 24px;
+		.fk-edit-skin-preview-wrap {
+			background: #fafafa;
+			.fk-edit-skin-preview-inner {
+				position: sticky;
+				top: 88px;
+			}
+		}
+		.fk-c-s-collapsible.fk-accordion-opened .fk-accordion-content .accordion-inner {
+			padding: 16px 12px;
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+		.form-group {
+			margin: 0;
+			.hint {
+				margin-bottom: 0;
+			}
+		}
+
+		&[data-tab="style"] {
+			.form-group {
+				> div {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					gap: 24px;
+					> div:first-child {
+						flex: 1;
+					}
+					> div:nth-child(2) {
+						width: 294px;
+					}
+				}
+			}
+		}
+	}
+}

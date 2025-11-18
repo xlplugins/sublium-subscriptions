@@ -1,0 +1,29 @@
+.fk-plans-listing {
+	.fk-plans-listing__item {
+		border: 1px solid $border-color;
+		border-radius: 8px;
+		padding: 16px 24px;
+		&.is-sticky {
+			background: $ghost-white-2;
+		}
+		.fk-plans-listing__sub-item {
+			border-top: 1px solid $border-color;
+			margin: 12px -24px 0;
+			padding: 12px 24px 0;
+		}
+	}
+}
+.fk-plans-listing-wrap {
+	min-height: inherit;
+	.fk-plans-listing-actions {
+		padding: 1px 0 16px;
+		position: sticky;
+		top: 108px;
+		background: $white;
+		width: 100%;
+		z-index: 9989;
+	}
+}
+.fk-plans-listing-no-results {
+	padding-top: 96px;
+}

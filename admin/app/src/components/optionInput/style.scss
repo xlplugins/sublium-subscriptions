@@ -1,0 +1,30 @@
+.fk-option-input {
+	.fk-option-field {
+		display: grid;
+		grid-template-columns: 1fr 20px;
+		gap: 20px;
+		margin-bottom: 16px;
+
+		&.fk-no-delete {
+			grid-template-columns: 1fr;
+		}
+	}
+	.fk-add-option {
+		border-radius: 8px;
+		font-weight: 500;
+		cursor: pointer;
+		font-size: 14px;
+		line-height: 1;
+		padding: 6px 12px;
+		height: 30px;
+		background-color: $gray98;
+		color: $primary-text-color;
+		border: 1px solid $border-color;
+		width: fit-content;
+		box-sizing: border-box;
+	}
+	.fk-delete-fields {
+		cursor: pointer;
+		align-self: center;
+	}
+}

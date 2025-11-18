@@ -1,0 +1,51 @@
+.fk-header-popover {
+    &__item {
+        display: block;
+        padding: 16px 20px;
+        text-decoration: none;
+        color: $text-color-2;
+		&:hover {
+            color: $blue-base;
+		}
+        &:focus {
+            box-shadow: none;
+        }
+        cursor: pointer;
+    }
+    &__content {
+        padding: 0 !important;
+        overflow: visible !important;
+        margin-top: 16px;
+        opacity: 0;
+        animation: slideUpFadeIn 0.3s ease-in-out forwards;
+        
+        &.is-closing {
+            animation: slideDownFadeOut 0.3s ease-in-out forwards;
+        }
+    }
+    &__trigger {
+        cursor: default !important;
+    }
+}
+
+@keyframes slideUpFadeIn {
+    from {
+        margin-top: 16px;
+        opacity: 0;
+    }
+    to {
+        margin-top: 6px;
+        opacity: 1;
+    }
+}
+
+@keyframes slideDownFadeOut {
+    from {
+        margin-top: 6px;
+        opacity: 1;
+    }
+    to {
+        margin-top: 16px;
+        opacity: 0;
+    }
+}

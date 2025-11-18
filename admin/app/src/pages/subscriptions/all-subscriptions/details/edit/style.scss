@@ -1,0 +1,220 @@
+.fk-subscription-edit.fk-slider {
+	.fk-slider-content {
+		padding: 0;
+		display: grid;
+		grid-template-columns: 1fr 564px;
+		place-content: start;
+		> div:not(.is-placeholder) {
+			&:last-child {
+				background: #f6f6f6;
+				min-height: calc(100vh - 60px);
+				height: fit-content;
+			}
+		}
+		.fk-notice.error {
+			grid-column: 1 / -1;
+			margin: 16px;
+		}
+		.fk-subscription-edit__right > div,
+		form {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			row-gap: 24px;
+			column-gap: 10px;
+			> div {
+				width: calc(50% - 5px);
+			}
+			.form-group {
+				margin: 0 !important;
+				&__inner {
+					flex-direction: column;
+					gap: 8px;
+				}
+				.fk-text-control-inline,
+				.fk-select-control__control {
+					width: 100%;
+					min-width: unset !important;
+				}
+				.form-group__label {
+					color: $text-color-2;
+				}
+			}
+		}
+		.fk-specific-date .fk-components-datetime__date.isBottom {
+			top: unset;
+		}
+		.fk-subscription-edit__schedule {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			row-gap: 16px;
+			column-gap: 8px;
+			> div:not(.fk-w-full) {
+				width: calc(50% - 4px);
+			}
+		}
+		label {
+			@include text-css(13px, 20px, 500);
+			margin-bottom: 4px;
+			&.fk-subhead-radio {
+				margin-bottom: 8px;
+				display: inline-block;
+			}
+		}
+		.fk-subscription-edit__cart {
+			table {
+				border-collapse: collapse;
+				width: 100%;
+				th {
+					max-height: 44px;
+					background: #f1f2f9;
+					padding: 12px 16px;
+					font-weight: 500;
+					&:first-child {
+						border-radius: 8px 0 0 8px;
+						text-align: left;
+					}
+					&:last-child {
+						border-radius: 0 8px 8px 0;
+						text-align: left;
+					}
+				}
+				tr {
+					td {
+						padding: 16px 16px 0;
+					}
+					&.is-last {
+						td {
+							padding-bottom: 16px;
+						}
+					}
+					&.last-item {
+						td {
+							padding-bottom: 16px;
+							border-bottom: 1px solid $border-color;
+						}
+					}
+					&.summary {
+						td {
+							padding: 0 16px 8px;
+						}
+						&.subtotal {
+							td {
+								padding-top: 8px;
+								border-top: 1px solid $border-color;
+							}
+						}
+						&.last-item {
+							td {
+								padding-bottom: 8px;
+							}
+						}
+					}
+				}
+				tr,
+				th {
+					td {
+						&:last-child {
+							min-width: 88px;
+							width: 88px;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+.fk-subscription-edit__add-taxes {
+	table {
+		width: 100%;
+		td, th {
+			&:first-child {
+				width: 56px;
+				min-width: unset;
+			}
+		}
+	}
+}
+
+.fk-subscription-edit__choose-plan {
+	.fk-components-modal__header {
+		border-bottom: 1px solid $border-color;
+		height: 48px;
+		padding: 12px 24px 8px !important;
+		min-height: unset;
+	}
+	.fk-modal-content {
+		padding: 24px !important;
+
+		.product-wrap {
+			.product-details {
+				width: 55%;
+			}
+			.img-wrap {
+				overflow: hidden;
+				img {
+					width: 36px;
+					height: 36px;
+				}
+			}
+			.plan-wrap {
+				padding: 12px 16px;
+			}
+		}
+		.qty-switcher {
+			overflow: hidden;
+			.fk-button {
+				width: 24px;
+				height: 24px;
+				background: #FAF9F9;
+				border-radius: 0;
+			}
+			.fk-text-control-wrap {
+				width: 28px;
+				height: 24px;
+				input[type="number"] {
+					min-width: unset;
+					padding: 0;
+					text-align: center;
+					min-height: unset;
+					border-radius: 0;
+					height: 24px;
+					border-width: 0 1px;
+					text-align: center;
+					&::-webkit-outer-spin-button,
+					&::-webkit-inner-spin-button {
+						-moz-appearance: textfield;
+						-webkit-appearance: none;
+						appearance: none;
+						margin: 0;
+					}
+					&:focus {
+						border-color: $border-color;
+						box-shadow: none;
+					}
+				}
+			}
+		}
+		.product-price {
+			min-width: 150px;
+			text-align: right;
+		}
+		.fk-radio {
+			label {
+				font-weight: 400;
+			}
+		}
+		.fk-select-control__option {
+			>div > div {
+				justify-content: space-between;
+				width: 100%;
+			}
+		}
+	}
+	.fk-components-modal__footer {
+		border-top: 1px solid $border-color;
+		height: 56px !important;
+	}
+}

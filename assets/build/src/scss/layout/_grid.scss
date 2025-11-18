@@ -1,0 +1,78 @@
+// Grid Layout System
+.sublium-subscription-container {
+    padding: $spacing-lg;
+    border-radius: 0;
+    margin: 0;
+    overflow: hidden;
+    border-top: 1px solid #ddd;
+}
+
+// Responsive grid utilities
+.sublium-grid {
+    display: grid;
+    gap: $spacing-md;
+    
+    &.cols-1 {
+        grid-template-columns: 1fr;
+    }
+    
+    &.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    &.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    &.cols-auto {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+// Flex utilities
+.sublium-flex {
+    display: flex;
+    
+    &.justify-between {
+        justify-content: space-between;
+    }
+    
+    &.justify-center {
+        justify-content: center;
+    }
+    
+    &.align-center {
+        align-items: center;
+    }
+    
+    &.flex-wrap {
+        flex-wrap: wrap;
+    }
+    
+    &.gap-sm {
+        gap: $spacing-sm;
+    }
+    
+    &.gap-md {
+        gap: $spacing-md;
+    }
+    
+    &.gap-lg {
+        gap: $spacing-lg;
+    }
+}
+
+// Responsive grid breakdowns
+@include mobile {
+    .sublium-subscription-container {
+        padding: $spacing-md;
+        overflow: auto;
+    }
+    
+    .sublium-grid {
+        &.cols-2,
+        &.cols-3 {
+            grid-template-columns: 1fr;
+        }
+    }
+}

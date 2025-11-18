@@ -1,0 +1,71 @@
+.fk-filters .fk-dropdown-button {
+  background-color: $studio-white;
+  position: relative;
+  border: none;
+  color: $text-color-2;
+  @include border-radius-all(5px);
+  padding: 0 40px 0 0;
+  width: 100%;
+  height: auto;
+
+  &::after {
+    content: '';
+    background: transparent url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E) no-repeat right 0 top 55%;
+    position: absolute;
+    right: 14px;
+    width: 32px;
+    height: 48px;
+    // @include animate-transform;
+  }
+
+  &.is-open {
+    &::after {
+      transform: translateX(12px) translateY(0px) rotate(180deg);
+    }
+  }
+
+  &.is-multi-line .fk-dropdown-button-labels {
+    flex-direction: column;
+  }
+}
+
+.fk-dropdown-button-labels {
+  text-align: left;
+  padding: 8px 12px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-around;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+
+  @include breakpoint('<400px') {
+    min-height: 46px;
+  }
+
+  span {
+    width: 100%;
+    text-align: left;
+
+    &:last-child {
+      font-size: 12px;
+      margin: 0;
+    }
+
+    &:first-child {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    @include breakpoint('<400px') {
+      &:last-child {
+        font-size: 10px;
+      }
+
+      &:first-child {
+        font-size: 12px;
+      }
+    }
+  }
+}

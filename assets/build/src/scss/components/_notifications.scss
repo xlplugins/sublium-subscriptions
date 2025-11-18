@@ -1,0 +1,156 @@
+// Notification Components
+.sublium-notification-banner {
+    display: flex;
+    align-items: center;
+    padding: $spacing-sm $spacing-base;
+    margin-bottom: $spacing-md;
+    gap: $spacing-sm;
+    
+    .sublium-notification-content {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        font-size: $font-size-base;
+        line-height: $line-height-base;
+        width: 100%;
+    }
+    
+    .sublium-notification-btn {
+        border: none;
+        padding: 7px $spacing-base;
+        font-size: $font-size-base;
+        line-height: $line-height-sm;
+        cursor: pointer;
+        font-weight: $font-weight-semibold;
+        text-decoration: none !important;
+        color: #ffffff;
+        
+        &:focus {
+            outline: none !important;
+        }
+    }
+    
+    // Error notifications
+    &.error {
+        color: $error-color;
+        background: #FFE9E9;
+        
+        .sublium-notification-btn {
+            background: $error-color;
+            color: #fff;
+        }
+    }
+    
+    // Info notifications
+    &.info {
+        color: $secondary-color;
+        background: #FEF7E8;
+        
+        .sublium-notification-btn {
+            background: $error-color;
+            color: #fff;
+        }
+    }
+    
+    // Renewal notifications
+    &.renewal {
+        color: $secondary-color;
+        background: #F1F2F9;
+        
+        .sublium-notification-btn {
+            background: $success-color;
+            color: #fff;
+            white-space: nowrap;
+        }
+    }
+}
+
+// Modal notifications
+.sublium-modal-content .sublium-notification-banner {
+    margin-top: $spacing-lg;
+}
+
+// Upgrade banners
+.sublium-upgrade-banner {
+    position: relative;
+    margin-bottom: $spacing-md;
+    padding: $spacing-md;
+    background: $background-gray;
+    border-radius: $border-radius-md;
+    color: $secondary-color;
+    
+    p {
+        margin: 0 !important;
+    }
+    
+    &__button {
+        margin-top: $spacing-md;
+        @include flex-center;
+        border-radius: $border-radius-md;
+        padding: 0 $spacing-base;
+        background: $secondary-color;
+        color: #ffffff;
+        min-height: 30px;
+        font-size: $font-size-xs;
+        line-height: $line-height-sm;
+        font-weight: $font-weight-semibold;
+        cursor: pointer;
+        border: none;
+        
+        &:focus {
+            box-shadow: none;
+            outline: none;
+        }
+    }
+    
+    &__dismiss {
+        all: unset;
+        position: absolute;
+        top: $spacing-base;
+        right: $spacing-base;
+        cursor: pointer;
+    }
+}
+
+// Success/Error messages in modals
+.sublium-modal-success,
+.sublium-modal-error {
+    padding: $spacing-base $spacing-md;
+    border-radius: 6px;
+    margin-bottom: $spacing-md;
+    font-size: $font-size-base;
+    line-height: 1.4;
+}
+
+.sublium-modal-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.sublium-modal-error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.sublium-success-message,
+.sublium-error-message {
+    margin: 0;
+    font-weight: $font-weight-medium;
+}
+
+// Responsive notifications
+@include mobile {
+    .sublium-notification-banner {
+        align-items: flex-start;
+        gap: $spacing-sm;
+        padding: $spacing-base;
+    }
+    
+    .sublium-notification-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-base;
+    }
+}

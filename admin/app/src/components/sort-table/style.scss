@@ -1,0 +1,12 @@
+.fk-table-sorting {
+	> .fk-button {
+		width: 30px;
+		padding: 0;
+	}
+    .components-dropdown__content {
+        width: 290px;
+        .fk-button.fk-secondary-button {
+            background: $blue-base-light;
+        }
+    }
+}

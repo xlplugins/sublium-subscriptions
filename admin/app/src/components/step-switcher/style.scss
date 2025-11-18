@@ -1,0 +1,57 @@
+.fk-step-switcher-wrap{
+	.fk-switcher-steps{
+		padding:0;
+		margin:0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		li{
+			margin: 0;
+			min-width: 192px;
+			padding: 12px;
+			background: $gray98;
+			border: 1px solid $border-color;
+			border-radius: 8px;
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			cursor: pointer;
+			justify-content: center;
+						
+			&:hover, &.active{
+				border-color: $primary-color;
+				background: $l-blue3;
+			}
+			.fk-step-switcher-icon{
+
+			}
+			.fk-step-switcher-head{
+				font-size: 13px;
+				line-height: 16px;
+				color: $text-color-2;
+				font-weight: 500;
+			}
+			.fk-step-switcher-desc{
+				font-size: 12px;
+				line-height: 16px;
+				color: $secondary-text-color;
+			}
+		}
+	}
+	&.fk-small-switcher{
+		.fk-switcher-steps{
+			gap: 8px;
+			li{
+				padding: 7px 12px;
+				min-width: auto;
+				height: 30px;
+				box-sizing: border-box;
+				&.active, &:hover{
+					.fk-step-switcher-head{
+						color: $primary-color;
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,24 @@
+.fk-subscribers-page {
+	.fk-table {
+		&.has-action {
+			.fk-card-header {
+				padding-top: 0;
+				position: sticky;
+				top: 152px;
+				z-index: 9987;
+				background: $white;
+				.fk-card-action {
+					justify-content: space-between;
+					flex-wrap: wrap;
+					gap: 16px;
+					align-items: flex-start;
+				}
+			}
+		}
+		td, th {
+			&.is-date, &.is-subscription-id {
+				width: 150px;
+			}
+		}
+	}
+}

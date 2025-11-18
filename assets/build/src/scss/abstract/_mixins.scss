@@ -1,0 +1,153 @@
+// Button Mixins
+@mixin button-base {
+    min-width: 75px;
+    text-decoration: none;
+    font-size: $font-size-base;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-sm $spacing-md;
+    box-sizing: border-box;
+    font-weight: $font-weight-semibold;
+    border: 0;
+    max-height: 36px;
+    width: auto;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: $transition-base;
+}
+
+@mixin button-primary {
+    @include button-base;
+    color: #fff;
+    background: var(--sublium-theme-color-p);
+    
+    &:hover, &:focus {
+        background: color-mix(in srgb, var(--sublium-theme-color-p), #000 10%);
+    }
+}
+
+@mixin button-secondary {
+    @include button-base;
+    color: $secondary-color;
+    background: #fff;
+    border: 1px solid $secondary-color;
+    
+    &:hover, &:focus {
+        background: lighten($secondary-color, 95%);
+    }
+}
+
+@mixin button-danger {
+    @include button-base;
+    color: #fff;
+    background: $error-color;
+    
+    &:hover, &:focus {
+        background: darken($error-color, 10%);
+    }
+}
+
+// Form Mixins
+@mixin form-input {
+    width: 100%;
+    padding: $spacing-sm $spacing-base;
+    border: 1px solid $border-color;
+    outline: none;
+    font-size: $font-size-base;
+    color: $secondary-color;
+    height: 36px;
+    box-sizing: border-box;
+    
+    &:focus {
+        border-color: var(--sublium-theme-color-p);
+        box-shadow: 0 0 0 2px rgba(var(--sublium-theme-color-p), 0.1);
+    }
+}
+
+@mixin form-label {
+    font-size: $font-size-base;
+    color: $secondary-color;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-xs;
+    display: block;
+}
+
+// Status Mixins
+@mixin status-badge($bg-color, $text-color) {
+    font-size: $font-size-xs;
+    line-height: $line-height-sm;
+    font-weight: $font-weight-semibold;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: 24px;
+    background: $bg-color;
+    color: $text-color;
+}
+
+// Loading Animation
+@mixin loading-spinner($size: 16px, $color: #ffffff) {
+    width: $size;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid $color;
+    animation: load1 0.8s infinite linear alternate,
+               load2 1.6s infinite linear;
+}
+
+// Responsive Mixins
+@mixin mobile {
+    @media only screen and (max-width: $mobile) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media only screen and (max-width: $tablet) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media only screen and (min-width: $desktop) {
+        @content;
+    }
+}
+
+// Flexbox Mixins
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// Modal Mixins
+@mixin modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: $z-modal;
+}
+
+@mixin modal-content($width: 480px) {
+    position: absolute;
+    margin: auto;
+    top: 0;
+    bottom: 0;
+    max-height: calc(100vh - 72px);
+    left: 0;
+    right: 0;
+    height: fit-content;
+    background: #fff;
+    width: $width;
+    border-radius: $border-radius-base;
+}

@@ -1,0 +1,43 @@
+// Loading Components
+.sublium-loading-ring {
+    @include loading-spinner;
+    
+    &.sublium-sm-loader {
+        @include loading-spinner(12px);
+    }
+    
+    &.sublium-m-loader {
+        @include loading-spinner(20px);
+    }
+    
+    &.sublium-lg-loader {
+        @include loading-spinner(36px);
+    }
+    
+    &.sublium-xl-loader {
+        @include loading-spinner(72px);
+    }
+    
+    &.sublium-m-loader-small {
+        width: 40px;
+        margin: 0;
+        border-color: #ffffff;
+        display: none;
+    }
+}
+
+// Placeholder loading animation
+.sublium-placeholder-item {
+    animation: placeholder-fade 1.6s ease-in-out infinite;
+    background-color: #f0f0f0;
+    color: transparent !important;
+    
+    &.is-inline {
+        display: inline-block;
+        vertical-align: middle;
+    }
+    
+    &.is-white {
+        background-color: #ffffff;
+    }
+}

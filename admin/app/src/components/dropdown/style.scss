@@ -1,0 +1,12 @@
+.fk-components-dropdown {
+	display: inline-block;
+}
+
+.fk-components-dropdown__content {
+	.components-popover__content {
+	}
+
+	[role="menuitem"] {
+		white-space: nowrap;
+	}
+}

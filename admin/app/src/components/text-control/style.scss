@@ -1,0 +1,166 @@
+// TextControl
+.fk-text-control-wrap {
+	input {
+		&[type] {
+			padding: 8px 12px;
+			min-width: 240px;
+			height: 36px;
+			font-size: 13px;
+			line-height: 20px;
+			color: $primary-text-color;
+			font-weight: 400;
+			border-radius: 8px;
+			border: 1px solid $border-color;
+			margin: 0;
+			width: 100%;
+
+			&:disabled {
+				background: $white-smoke;
+			}
+			&:focus {
+				border-color: $primary-color;
+				box-shadow: 0 0 0 1px $primary-color;
+			}
+			&:focus-visible {
+				outline: none;
+			}
+		}
+	}
+	.fk-text-control-inline {
+		&.fk-with-prefix,
+		&.fk-with-suffix {
+			border: 1px solid $border-color;
+			border-radius: 8px;
+			
+			input {
+				border: 0 !important;
+				box-shadow: none !important;
+			}
+			
+			&:focus-within {
+				border-color: $primary-color;
+				box-shadow: 0 0 0 1px $primary-color;
+			}
+		}
+		&.fk-with-prefix {
+			input.fk-i-prefix {
+				border-bottom-left-radius: 0 !important;
+				border-top-left-radius: 0 !important;
+			}
+		}
+		&.fk-with-suffix {
+			input.fk-i-suffix {
+				border-bottom-right-radius: 0 !important;
+				border-top-right-radius: 0 !important;
+			}
+		}
+	}
+	&.fk-input-error {
+		input[type] {
+			border-color: $error-red;
+			box-shadow: 0 0 0 1px $error-red;
+		}
+		.fk-text-control-inline {
+			&.fk-with-prefix,
+			&.fk-with-suffix {
+				border-color: $error-red;
+				box-shadow: 0 0 0 1px $error-red;
+			}
+		}
+	}
+	.fk-text-control-inline {
+		display: flex;
+		align-items: center;
+		position: relative;
+
+		.fk-text-control-with-icon {
+			.fk-input-icon {
+				display: inline-flex;
+				align-items: center;
+				position: absolute;
+				width: 16px;
+				height: 36px;
+				top: -18px;
+				&.fk-input-icon-left {
+					left: 8px;
+				}
+				&.fk-input-icon-right {
+					left: auto;
+					right: 8px;
+				}
+			}
+		}
+		.fk-text-control {
+			height: 36px;
+			border: 0;
+			border-radius: 8px;
+			padding: 4px;
+			display: inline-flex;
+			align-items: center;
+			box-sizing: border-box;
+			background: $white;
+			&.fk-text-control-prefix {
+				border-radius: 8px 0 0 8px;
+				border-right: 1px solid $border-color;
+			}
+			&.fk-text-control-suffix {
+				border-radius: 0 8px 8px 0;
+				border-left: 1px solid $border-color;
+			}
+			&.fk-text-control-prefix,
+			&.fk-text-control-suffix {
+				min-width: 36px;
+				min-height: 36px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				overflow: hidden;
+				word-break: normal;
+				padding: 0;
+				white-space: nowrap;
+				&:not(.is-custom) {
+					background: $ghost-white;
+					padding: 0 12px;
+				}
+				&.is-custom {
+					min-width: 116px;
+				}
+				.fk-select-control {
+					.components-base-control {
+						border: 0;
+					}
+				}
+			}
+		}
+		&.fk-with-prefix.fk-with-suffix input {
+			border-radius: 0;
+		}
+		&.fk-with-prefix input {
+			border-radius: 0 8px 8px 0;
+			z-index: 1;
+		}
+		&.fk-with-suffix input {
+			border-radius: 8px 0 0 8px;
+			z-index: 1;
+		}
+		&.fk-input-icon-left input {
+			padding-left: 30px;
+		}
+		&.fk-input-icon-right input {
+			padding-left: 8px;
+			padding-right: 30px;
+		}
+		.fk-text-control-with-icon {
+			position: relative;
+		}
+	}
+
+	&.fk-inline-wrap {
+		display: flex;
+		align-items: flex-start;
+
+		label {
+			min-width: 96px;
+		}
+	}
+}

@@ -1,0 +1,235 @@
+/* ========================================
+   Sublium Admin Styles
+   Product Edit Screen - Sublium Subscription Tab
+   ======================================== */
+
+/* Section Headings */
+.sublium-product-plans-section {
+	padding: 12px !important;
+	border-top: 1px solid #eee;
+}
+
+.sublium-section-heading {
+	font-size: 14px;
+	font-weight: 600;
+	margin: 0 0 15px 0 !important;
+	padding: 0 !important;
+	color: #23282d;
+}
+
+/* Plan Group Container */
+.sublium-plan-group-container {
+	margin-bottom: 25px;
+	border: 1px solid #e1e1e1;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.sublium-plan-group-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 15px;
+	background: #f9f9f9;
+	border-bottom: 1px solid #e1e1e1;
+	border-radius: 4px 4px 0 0;
+}
+
+.sublium-plan-group-title {
+	font-size: 14px;
+	font-weight: 600;
+	margin: 0 !important;
+	padding: 0 !important;
+	color: #23282d;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.sublium-plan-type-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	background: #2271b1;
+	color: #fff;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.sublium-variation-subheading {
+	font-size: 12px;
+	font-weight: 600;
+	margin: 0 !important;
+	padding: 10px 15px !important;
+	background: #f5f5f5;
+	border-bottom: 1px solid #e8e8e8;
+	color: #555;
+}
+
+.sublium-plan-group-container .sublium-plans-table {
+	margin: 0 !important;
+	border: none;
+	border-radius: 0 0 4px 4px;
+}
+
+.sublium-plan-group-container:last-child {
+	margin-bottom: 15px;
+}
+
+/* Plans Table Styles */
+.sublium-plans-table {
+	margin: 0 0 20px 0;
+	border: 1px solid #e1e1e1;
+	background: #fff;
+}
+
+.sublium-plans-table thead th {
+	background: #f9f9f9;
+	font-weight: 600;
+	padding: 10px 12px;
+	border-bottom: 1px solid #e1e1e1;
+	text-align: left;
+	font-size: 13px;
+	color: #23282d;
+}
+
+.sublium-plans-table tbody td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #f0f0f0;
+	font-size: 13px;
+	color: #444;
+	vertical-align: middle;
+}
+
+.sublium-plans-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.sublium-plans-table tbody tr:hover {
+	background: #f9f9f9;
+}
+
+/* Selling Plan Cell */
+.sublium-selling-plan-cell {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.sublium-plan-title {
+	font-weight: 600;
+	color: #23282d;
+	font-size: 13px;
+}
+
+.sublium-plan-frequency {
+	color: #666;
+	font-size: 12px;
+	font-style: italic;
+}
+
+.sublium-selling-plan-cell .sublium-badge {
+	margin-top: 4px;
+	align-self: flex-start;
+}
+
+/* Status Badges */
+.sublium-badge {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+}
+
+.sublium-badge-enabled {
+	background: #d4edda;
+	color: #155724;
+	border: 1px solid #c3e6cb;
+}
+
+.sublium-badge-disabled {
+	background: #f8d7da;
+	color: #721c24;
+	border: 1px solid #f5c6cb;
+}
+
+.sublium-badge-draft {
+	background: #e2e3e5;
+	color: #383d41;
+	border: 1px solid #d6d8db;
+}
+
+.sublium-badge-active {
+	background: #d1ecf1;
+	color: #0c5460;
+	border: 1px solid #bee5eb;
+}
+
+.sublium-badge-excluded {
+	background: #fff3cd;
+	color: #856404;
+	border: 1px solid #ffeeba;
+}
+
+/* No Plans Message */
+.sublium-no-plans-message {
+	padding: 15px;
+	background: #f9f9f9;
+	border: 1px solid #e1e1e1;
+	border-radius: 3px;
+	color: #666;
+	font-size: 13px;
+	margin: 0 0 20px 0;
+	font-style: italic;
+}
+
+/* Checkbox Field */
+.sublium-checkbox-field {
+	padding: 10px 0;
+}
+
+.sublium-checkbox-field .woocommerce-help-tip {
+	margin-left: 5px;
+}
+
+/* Product Data Panel Adjustments */
+#sublium_subscription_product_data.panel {
+	padding: 0;
+}
+
+#sublium_subscription_product_data .options_group:first-child {
+	border-top: none;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 782px) {
+	.sublium-product-plans-section {
+		padding: 12px !important;
+	}
+
+	.sublium-plans-table {
+		font-size: 12px;
+	}
+
+	.sublium-plans-table thead th,
+	.sublium-plans-table tbody td {
+		padding: 8px 10px;
+	}
+
+	.sublium-badge {
+		font-size: 11px;
+		padding: 3px 8px;
+	}
+}
+
+/* Tab Icon (Optional) */
+#woocommerce-product-data ul.wc-tabs li.sublium_subscriptions_options a:before {
+	font-family: WooCommerce;
+	content: '\e031';
+}
+

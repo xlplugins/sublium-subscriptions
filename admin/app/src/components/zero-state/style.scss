@@ -1,0 +1,201 @@
+.fk-zero-state {
+	max-width: 864px;
+	margin: 48px auto 0;
+	text-align: center;
+
+	.fk-zero-sec {
+		justify-content: center;
+
+		> .components-flex {
+			// @include border-all();
+			@include border-radius-all(6px);
+			padding: $gap;
+			position: relative;
+			cursor: pointer;
+			min-height: 85px;
+			max-width: 300px;
+
+			.fk-zero-sec-action-head {
+				font-size: 15px;
+				color: $text-color-2;
+				margin-bottom: 5px;
+			}
+
+			.fk-zero-sec-action-subhead {
+				font-size: 12px;
+				color: $text-color-3;
+			}
+
+			.fk-zero-sec-lock {
+				position: absolute;
+				right: $gap-smaller;
+				top: $gap-smaller;
+			}
+
+			&:hover {
+				border-color: $blue-base;
+				box-shadow: 0 1px 16px rgba(0, 0, 0, 0.15);
+			}
+		}
+
+		button.fk-button {
+			position: relative;
+		}
+
+		.fk-zero-sec-buttons {
+			svg {
+				width: 19px;
+				height: 19px;
+				margin-left: 5px;
+
+				path {
+					fill: $studio-white;
+				}
+			}
+		}
+		&.fk-zero-sec-content {
+			&.fk-main-heading div {
+				font-size: 20px;
+				font-weight: 500;
+				line-height: normal;
+				color: $text-color-2;
+			}
+
+			&.fk-content-desc div {
+				font-size: 15px;
+				font-weight: 400;
+				line-height: 24px;
+				color: $text-color-3;
+			}
+		}
+		&.fk-zero-sec-heading {
+			margin-bottom: 36px;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			.fk-zero-sec-heading-title {
+				font-size: 24px;
+				font-weight: 500;
+				line-height: normal;
+				color: $text-color-2;
+			}
+			.fk-zero-sec-heading-desc {
+				font-size: 15px;
+				font-weight: 400;
+				line-height: 24px;
+				color: $text-color-3;
+			}
+		}
+		&.fk-zero-sec-image-desc {
+			margin-bottom: 36px;
+			display: grid;
+			place-content: center;
+			grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+			padding: 0;
+			gap: 24px;
+			.fk-zero-sec-i-d-item {
+				text-align: center;
+				min-width: 420px;
+				border: 1px solid $border-color;
+				border-radius: 16px;
+				display: flex;
+				flex-direction: column;
+				.fk-zero-sec-i-d-item-img-wrap {
+					border-radius: 12px;
+					height: 304px;
+					margin: -1px;
+					margin-top: auto;
+					img {
+						width: 420px;
+						height: 304px;
+						flex-shrink: 0;
+						border-radius: 16px;
+					}
+				}
+				.fk-zero-sec-i-d-item-title {
+					color: $text-color-2;
+					font-size: 15px;
+					font-weight: 500;
+					line-height: 24px;
+					margin-bottom: 4px;
+					padding: 16px 24px 0;
+				}
+				.fk-zero-sec-i-d-item-desc {
+					color: $text-color-3;
+					font-size: 13px;
+					font-weight: 400;
+					line-height: 20px;
+					margin-bottom: 4px;
+					padding: 0 24px 16px;
+				}
+				.fk-zero-sec-i-d-item-link {
+					color: $blue-base;
+					font-size: 13px;
+					font-weight: 500;
+					line-height: 20px;
+					text-decoration-line: underline;
+					cursor: pointer;
+				}
+			}
+			&.fk-z-s-i-d-count-3 {
+				.fk-zero-sec-i-d-item {
+					text-align: left;
+					.fk-zero-sec-i-d-item-img-wrap {
+						width: 321px;
+						img {
+							width: 273px;
+						}
+					}
+				}
+			}
+		}
+		&.fk-zero-sec-link-wth-text {
+			margin-bottom: 36px;
+			display: flex;
+			justify-content: center;
+			align-items: flex-end;
+			padding: 0;
+			gap: 4px;
+			margin-top: 16px;
+			a {
+				color: $blue-base;
+				font-size: 13px;
+				font-weight: 500;
+				line-height: 20px;
+				text-decoration-line: underline;
+				cursor: pointer;
+			}
+		}
+	}
+	.fk-layout-dismiss {
+		position: absolute;
+		right: 30px;
+		top: 20px;
+		cursor: pointer;
+	}
+
+	.fk-circle-mockup {
+		width: 30px;
+		height: 30px;
+		padding: 10px;
+		margin: 0 auto 7px;
+		background: $white-smoke;
+		border-radius: 50%;
+		box-sizing: content-box;
+		display: grid;
+		place-content: center;
+
+		svg {
+			fill: $blue-base;
+		}
+	}
+
+	.fk-shadow {
+		-moz-box-shadow: 0 0 24px 0 rgb(0, 0, 0, 0.08);
+		-webkit-box-shadow: 0 0 24px 0 rgb(0, 0, 0, 0.08);
+		-ms-box-shadow: 0 0 24px 0 rgb(0, 0, 0, 0.08);
+		-o-box-shadow: 0 0 24px 0 rgb(0, 0, 0, 0.08);
+		box-shadow: 0 0 24px 0 rgb(0, 0, 0, 0.08);
+		border-radius: 4px;
+	}
+}

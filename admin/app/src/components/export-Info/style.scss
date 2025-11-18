@@ -1,0 +1,64 @@
+.fk-export-info-wrap {
+	min-width: 206px;
+	display: flex;
+	gap: 16px;
+	justify-content: space-between;
+	align-items: center;
+	padding: 6px 12px;
+	border-radius: 8px;
+	height: 30px;
+	width: max-content;
+
+	* {
+		color: $white;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	&.fk-status-1 {
+		background: $text-color-2;
+		padding-right: 8px;
+	}
+	&.fk-status-2 {
+		background: $brand-color;
+	}
+	&.fk-status-3 {
+		background: $error-red;
+	}
+	.fk-export-info-left,
+	.fk-export-info-right {
+		display: flex;
+		gap: 6px;
+	}
+	.fk-export-status-message {
+    @include text-css(12px, 16px, 500);
+	}
+	.fk-export-status-button {
+		padding: 0 8px;
+	}
+	.fk-export-status-button,
+	.fk-export-status-dismiss {
+		cursor: pointer;
+	}
+}
+
+.fk-export-info-modal {
+	.fk-export-info-content {
+		margin-top: 16px;
+		.fk-export-info-content-bold {
+			font-weight: 500;
+			font-size: 13px;
+			line-height: 20px;
+			color: $text-color-2;
+		}
+		.fk-export-info-content-error-list {
+			margin-top: 12px;
+			li {
+				font-weight: 400;
+				font-size: 13px;
+				line-height: 24px;
+				margin: 0;
+			}
+		}
+	}
+}

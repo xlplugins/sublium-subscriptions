@@ -1,0 +1,93 @@
+// Responsive Layout Styles
+// All mobile-specific styles are handled in individual component files using the mobile mixin
+
+// Utility classes for responsive behavior
+.sublium-hide-mobile {
+    @include mobile {
+        display: none !important;
+    }
+}
+
+.sublium-hide-desktop {
+    @include desktop {
+        display: none !important;
+    }
+}
+
+.sublium-show-mobile {
+    display: none !important;
+    
+    @include mobile {
+        display: block !important;
+    }
+}
+
+.sublium-show-desktop {
+    display: block !important;
+    
+    @include mobile {
+        display: none !important;
+    }
+}
+
+// Responsive text alignment
+.sublium-text-center-mobile {
+    @include mobile {
+        text-align: center !important;
+    }
+}
+
+.sublium-text-left-mobile {
+    @include mobile {
+        text-align: left !important;
+    }
+}
+
+// Responsive spacing
+.sublium-mb-mobile {
+    @include mobile {
+        margin-bottom: $spacing-md !important;
+    }
+}
+
+.sublium-mt-mobile {
+    @include mobile {
+        margin-top: $spacing-md !important;
+    }
+}
+
+// Responsive flex direction
+.sublium-flex-column-mobile {
+    @include mobile {
+        flex-direction: column !important;
+    }
+}
+
+.sublium-flex-wrap-mobile {
+    @include mobile {
+        flex-wrap: wrap !important;
+    }
+}
+
+// Container responsive behavior
+.sublium-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+    
+    @include mobile {
+        padding: $spacing-sm;
+    }
+}
+
+// Content area responsive
+.sublium-content {
+    flex-grow: 1;
+    background: #fff;
+    padding: $spacing-lg;
+    border: 1px solid #ddd;
+    
+    @include mobile {
+        padding: $spacing-md;
+    }
+}

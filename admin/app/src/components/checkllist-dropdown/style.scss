@@ -1,0 +1,42 @@
+.fk-checklist__dropdown.fk-ellipsis-menu {
+    position: relative;
+    .fk-ellipsis-menu__toggle {
+        width: 100%;
+        span {
+            max-width: 180px;
+        }
+        &.is-opened {
+            background-color: $l-blue3;
+        }
+    }
+    .fk-ellipsis-menu__content {
+        padding: 12px 0 !important;
+        min-width: 308px;
+        .fk-ellipsis-menu__item {
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            span {
+                width: 240px;
+            }
+        }
+        .fk-search-wrap {
+            padding: 0 12px 8px;
+            .components-text-control__input {
+                width: 100%;
+            }
+        }
+    }
+    .components-popover__content {
+        max-height: 284px !important;
+    }
+}
+
+.sublium_header {
+    .fk-checklist__dropdown.fk-ellipsis-menu {
+        .fk-ellipsis-menu__toggle {
+            width: 100%;
+        }
+    }
+}

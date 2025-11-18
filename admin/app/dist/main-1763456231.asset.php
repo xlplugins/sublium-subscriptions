@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('lodash', 'moment', 'react', 'react-dom', 'wp-api-fetch', 'wp-block-library', 'wp-element', 'wp-i18n', 'wp-polyfill', 'wp-url'), 'version' => '0dbffee4e6ad6d1afe07');

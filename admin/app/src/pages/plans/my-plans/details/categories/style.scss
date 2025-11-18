@@ -1,0 +1,24 @@
+@import '../../../../components/settings/style.scss';
+
+.fk-plan-categories {
+    --sublium-settings-form-group-label-width: 360px;
+    --sublium-settings-input-width: 480px;
+    .form-group {
+        &.is-label {
+            .fk-form__html-label-control {
+                position: absolute;
+                z-index: 1;
+                width: auto;
+                min-width: auto;
+                * {
+                    color: $text-color-3;
+                }
+            }
+        }
+        .fk-select-control {
+            .fk-checkbox .fk-checkbox-control-inner {
+                padding: 0 !important;
+            }
+        }
+    }
+}

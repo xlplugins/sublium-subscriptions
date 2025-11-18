@@ -1,0 +1,85 @@
+.react-tiny-popover-container {
+	&.fk-tooltip {
+		display: block !important;
+		&, * {
+			background: $text-color-2 !important;
+			color: $white !important;
+		}
+		min-width: auto;
+		@include text-css(12px, 16px, 400);
+		padding: 8px 12px;
+		z-index: 9999999999999999 !important;
+		white-space: normal;
+		&.is-hidden {
+			display: none !important;
+		}
+
+		a {
+			text-decoration: underline !important;
+		}
+
+		&.fk-tooltip-sz-50 {
+			.components-popover__content {
+				width: 50px;
+			}
+		}
+
+		&.fk-tooltip-sz-100 {
+			.components-popover__content {
+				width: 100px;
+			}
+		}
+
+		&.fk-tooltip-sz-150 {
+			.components-popover__content {
+				width: 150px;
+			}
+		}
+
+		&.fk-tooltip-sz-200 {
+			.components-popover__content {
+				width: 200px;
+			}
+		}
+
+		&.fk-tooltip-sz-300 {
+			.components-popover__content {
+				width: 300px;
+			}
+		}
+
+		&.fk-tooltip-sz-350 {
+			.components-popover__content {
+				width: 350px;
+			}
+		}
+
+		&.fk-tooltip-sz-400 {
+			.components-popover__content {
+				width: 400px;
+			}
+		}
+
+		&.fk-tooltip-sz-500 {
+			.components-popover__content {
+				width: 500px;
+			}
+		}
+		table {
+			border-collapse: collapse;
+			td {
+				padding: 4px 0;
+				min-width: unset;
+			}
+			tr {
+				height: 20px;
+			}
+		}
+	}
+}
+
+.fk-tooltip-icon-wrapper {
+	> svg {
+		vertical-align: middle;
+	}
+}

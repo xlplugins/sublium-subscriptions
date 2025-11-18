@@ -1,0 +1,20 @@
+.fk-c-name-initials {
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $border-color;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+    position: relative;
+    text-decoration: none;
+    border: none;
+    line-height: 24px;
+    span {
+      color: $text-color-2;
+    }
+  }

@@ -1,0 +1,19 @@
+.fk-status-tag{
+	display: inline-flex;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 16px;
+	align-items: center;
+	height: 24px;
+	font-size: 12px;
+	font-weight: 500;
+	&.failed{
+		background:$error-red-light;
+	}
+	&.success{
+		background: $brand-color-light;
+	}
+	&.pause{
+		background: $pause;
+	}
+}

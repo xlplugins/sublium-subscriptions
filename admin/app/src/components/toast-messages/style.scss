@@ -1,0 +1,49 @@
+.fk-toast-messages {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999999;
+}
+
+.fk-toast-message {
+    width: 312px;
+    background-color: $text-color-2;
+    color: $fk-white;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fk-toast-enter 200ms ease-out forwards;
+
+    &.is-leaving {
+        animation: fk-toast-exit 200ms ease-in forwards;
+    }
+    &.is-error {
+    }
+    &__reasons {
+        margin: 8px 0 0 16px;
+    }
+}
+
+@keyframes fk-toast-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fk-toast-exit {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}

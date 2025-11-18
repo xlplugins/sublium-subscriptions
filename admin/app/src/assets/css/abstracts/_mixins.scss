@@ -1,0 +1,92 @@
+@mixin text-css(
+	$font-size: "",
+	$line-height: "",
+	$font-weight: "",
+	$color: ""
+) {
+	@if $font-size != "" {
+		font-size: $font-size;
+	}
+	@if $line-height != "" {
+		line-height: $line-height;
+	}
+	@if $font-weight != "" {
+		font-weight: $font-weight;
+	}
+	@if $color != "" {
+		color: $color;
+	}
+}
+
+
+@mixin border-radius-all($value: 10px) {
+	border-radius: $value;
+	-moz-border-radius: $value;
+	-webkit-border-radius: $value;
+}
+
+// Sets positions for children of grid elements
+@mixin set-grid-item-position( $wrap-after, $number-of-items ) {
+	@for $i from 1 through $number-of-items {
+		&:nth-child(#{$i}) {
+			grid-column-start: #{($i - 1) % $wrap-after + 1};
+			grid-column-end: #{($i - 1) % $wrap-after + 2};
+			grid-row-start: #{floor( math.div( ( $i - 1 ), $wrap-after ) ) + 1};
+			grid-row-end: #{floor( math.div( ( $i - 1 ), $wrap-after ) ) + 2};
+		}
+	}
+}
+
+
+// Adds animation to placeholder section
+@mixin placeholder($lighten-percentage: 30%) {
+	animation: loading-fade 1.6s ease-in-out infinite;
+	background-color: $gray-100;
+	color: transparent;
+
+	&::after {
+		content: "\00a0";
+	}
+
+	@media screen and (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+@mixin break-small() {
+	@media (min-width: 600px) {
+		@content;
+	}
+}
+@mixin scroll-bar() {
+	&::-webkit-scrollbar {
+		width: 6px;
+		height: 5px;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: #666666;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: #dedede;
+	}
+}
+
+@mixin reduce-motion( $property: '' ) {
+	@if $property == 'transition' {
+		@media ( prefers-reduced-motion: reduce ) {
+			transition-duration: 0s;
+		}
+	}
+	@else if $property == 'animation' {
+		@media ( prefers-reduced-motion: reduce ) {
+			animation-duration: 1ms;
+		}
+	}
+	@else {
+		@media ( prefers-reduced-motion: reduce ) {
+			transition-duration: 0s;
+			animation-duration: 1ms;
+		}
+	}
+}

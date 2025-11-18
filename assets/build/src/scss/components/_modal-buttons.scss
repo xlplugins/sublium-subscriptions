@@ -1,0 +1,115 @@
+// Modal and Button Fixes - Direct CSS from original file
+// This ensures exact compatibility with existing HTML
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer .sublium-modal-actions {
+    text-align: right;
+    width: 100%;
+}
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer a,
+.sublium-btn {
+    min-width: 75px;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    box-sizing: border-box;
+    font-weight: 600;
+    border: 0;
+    max-height: 36px;
+    width: auto;
+    cursor: pointer;
+    text-decoration: none !important;
+}
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer a .sublium-loading-ring,
+.sublium-btn .sublium-loading-ring {
+    position: absolute;
+}
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer a.is-full-width, 
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer button.sublium-btn-primary {
+    width: 100%;
+    min-height: 48px;
+}
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer a.sublium-btn-cancel {
+    color: #353030;
+    background: #fff;
+}
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer a.sublium-btn-danger {
+    color: #fff;
+    background: #E15334;
+}
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer a.sublium-btn-primary, 
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer button.sublium-btn-primary {
+    color: #fff;
+    background: var(--sublium-theme-color-p);
+}
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer a.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.sublium-modal-overlay .sublium-modal .sublium-modal-footer a.sublium-btn-green {
+    color: #fff;
+    background: #09B29C;
+}
+
+// Upgrade modal specific styles
+.sublium-upgrade-modal.sublium-upgrade-summary-modal .sublium-modal-actions {
+   text-align: left !important;
+}
+
+.sublium-upgrade-modal .sublium-modal-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.sublium-modal-overlay.sublium-upgrade-modal a.sublium-btn-primary {
+    height: 48px;
+    max-height: 48px;
+    border-radius: 8px;
+    background: #353030 !important;
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+}
+
+.sublium-modal-overlay.sublium-upgrade-modal a.sublium-btn-secondary {
+    height: 48px;
+    max-height: 48px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    border: 1px solid #353030 !important;
+    color: #353030;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    margin-top: 16px;
+}
+
+.sublium-upgrade-modal.sublium-upgrade-dismiss-modal .sublium-modal-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+.sublium-upgrade-modal.sublium-upgrade-dismiss-modal .sublium-modal-footer {
+    padding-top: 4px !important;
+}
+
+.sublium-upgrade-modal.sublium-upgrade-dismiss-modal a.sublium-btn-primary {
+    height: 36px;
+    min-height: 36px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 28px;
+}

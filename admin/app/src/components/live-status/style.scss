@@ -1,0 +1,44 @@
+.dot:before {
+	content: " ";
+	position: absolute;
+	z-index: 2;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 8px;
+	height: 8px;
+	background-color: var(--ripple-var);
+	border-radius: 50%;
+}
+
+.dot:where(.transition):after {
+	content: " ";
+	position: absolute;
+	z-index: 1;
+	background-color: var(--ripple-var);
+	border-radius: 50%;
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.3) inset;
+	-webkit-animation-name: "ripple";
+	-webkit-animation-duration: 1s;
+	-webkit-animation-timing-function: ease;
+	-webkit-animation-delay: 0s;
+	-webkit-animation-iteration-count: infinite;
+	-webkit-animation-direction: normal;
+}
+
+@keyframes ripple {
+	0% {
+        left:5px;
+        top:4px;
+		opcity: 75;
+		width: 0;
+		height: 0;
+	}
+	100% {
+		left:-8px;
+        top:-6px;
+		opacity: 0;
+		width: 25px;
+		height: 25px;
+	}
+}

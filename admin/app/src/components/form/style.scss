@@ -1,0 +1,191 @@
+.fk-form {
+	.fk-form-buttons {
+		display: flex;
+		gap: 12px;
+		margin-top: 24px;
+		margin-bottom: 30px;
+
+		&.position-end {
+			justify-content: flex-end;
+		}
+	}
+
+	.form-group {
+		 &.mt-8 {
+		 	margin-top: 8px !important;
+		 }
+		label {
+			display: inline-block;
+			margin-bottom: 4px;
+		}
+		input,
+		textarea,
+		.fk-text-control-inline {
+			width: 100%;
+		}
+		&.is-inline {
+			.form-group__inner {
+				flex-direction: row !important;
+			}
+		}
+	}
+
+	.hint {
+		float: none;
+		display: block;
+		box-sizing: border-box;
+		margin-top: 8px;
+		@include text-css(13px, 20px, 400);
+		color: $text-color-3;
+
+		strong,
+		b {
+			color: $gray46;
+		}
+	}
+	.fk-form-custom-notice {
+		background: $ghost-white;
+		padding: 8px 16px;
+		border-radius: $border-radius;
+		width: 600px;
+	}
+	&.is-disabled {
+		input, textarea, .fk-select-control .components-base-control, .fk-retry-attempts__suffix, .fk-retry-attempts__prefix {
+			color: $text-color-3 !important;
+			background: $white-smoke !important;
+			pointer-events: none !important;
+		}
+		.fk-primary-button  {
+			opacity: 0.5 !important;
+			pointer-events: none !important;
+		}
+	}
+	&.field-style-vertical {
+		--sublium-settings-input-width: auto;
+		form {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 24px;
+			> .form-group {
+				width: 100%;
+				&.is-half {
+					width: calc(50% - 12px);
+				}
+			}
+		}
+		.form-group {
+			margin: 0 !important;
+		}
+		.form-group__label {
+			font-weight: 500;
+		}
+		.form-group__inner {
+			flex-direction: column;
+			align-items: flex-start !important;
+			gap: 8px;
+		}
+	}
+	&:not(.field-style-vertical) {
+		.form-group__label {
+			text-transform: capitalize;
+			.fk-tooltip {
+				text-transform: none !important;
+			}
+		}
+	}
+}
+
+.form-group {
+	display: inline-block;
+	vertical-align: top;
+	width: 100%;
+	position: relative;
+
+	&:not(:first-child) {
+		margin: 24px 0 0 !important;
+	}
+
+	&__inner {
+		display: flex;
+		align-items: flex-start;
+		gap: 24px;
+		&.align-center {
+			align-items: center;
+		}
+		.form-group__label {
+			width: var(--sublium-settings-form-group-label-width);
+			min-width: var(--sublium-settings-form-group-label-width);
+		}
+	}
+
+	&__inner-content {
+		width: 100%;
+	}
+
+	&.has-no-label {
+		.form-group__inner {
+			gap: 0;
+		}
+	}
+
+	&.fk-absolute {
+		height: 0 !important;
+		&:first-child {
+			position: absolute !important;
+			margin-top: 0 !important;
+		}
+		* {
+			position: unset !important;
+		}
+	}
+
+	&.mt-0 {
+		margin-top: 0 !important;
+	}
+
+	&.mt-16 {
+		margin-top: 16px !important;
+	}
+	&.mt-36 {
+		margin-top: 36px !important;
+	}
+
+	.fk-input-wrapper,
+	.hint {
+		.fk-select-control__control,
+		.fk-text-control-inline {
+			min-width: var(--sublium-settings-input-width);
+			width: var(--sublium-settings-input-width);
+		}
+	}
+	.fk-color-picker-field-inner {
+		.fk-color-indicator-wrap,
+		.components-dropdown > div:first-child {
+			width: var(--sublium-settings-input-width);
+		}
+	}
+	.fk-toggle__inner {
+		width: var(--sublium-settings-input-width);
+	}
+
+	.fk-tooltip-icon-wrapper {
+		margin-inline-start: 8px;
+		svg {
+			vertical-align: text-top;
+		}
+	}
+}
+
+.form-group__label {
+	color: $text-color-3;
+	@include text-css(13px, 20px, 400);
+	&, * {
+		display: inline !important;
+	}
+}
+
+.fk-form__html-label-control {
+	.fk-tooltip-icon-wrapper {
+		margin-inline-start: unset
+	}
+}

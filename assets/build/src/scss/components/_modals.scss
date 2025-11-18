@@ -1,0 +1,275 @@
+// Modal Components
+.sublium-modal-overlay {
+    @include modal-overlay;
+    
+    /* Test to ensure this file is being compiled */
+    
+    .sublium-modal {
+        @include modal-content;
+        border-radius: $border-radius-base;
+        
+        .sublium-modal-header {
+            padding: $spacing-lg $spacing-lg $spacing-sm $spacing-lg;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #fff;
+            @include flex-between;
+            text-align: left;
+            
+            .sublium-modal-title {
+                color: $secondary-color;
+                font-size: $font-size-xl;
+                line-height: $line-height-lg;
+                font-weight: $font-weight-medium;
+            }
+            
+            .sublium-closeModalBtn, .sublium-close-btn {
+                cursor: pointer;
+            }
+            .sublium-closeModalBtn {
+                height: 20px;
+            }
+        }
+        
+        .sublium-modal-content {
+            padding: $spacing-sm $spacing-lg $spacing-base $spacing-lg;
+            
+            .sublium-modal-title {
+                font-size: $font-size-md;
+                color: $secondary-color;
+                font-weight: $font-weight-semibold;
+                margin-bottom: 2px;
+            }
+            
+            .sublium-modal-desc {
+                font-size: $font-size-sm;
+                color: $secondary-color;
+            }
+        }
+        
+        .sublium-modal-subheading {
+            font-size: $font-size-base;
+            line-height: $line-height-base;
+            font-weight: $font-weight-normal;
+            color: $light-gray;
+        }
+        
+        .sublium-modal-footer {
+            padding: $spacing-base $spacing-lg $spacing-lg $spacing-lg;
+            position: sticky;
+            bottom: 0;
+            z-index: 1;
+            background: #fff;
+            
+            .sublium-modal-actions {
+                text-align: right;
+                width: 100%;
+            }
+            
+            a,
+            .sublium-btn {
+                min-width: 75px;
+                text-decoration: none;
+                font-size: $font-size-base;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: $spacing-sm $spacing-md;
+                box-sizing: border-box;
+                font-weight: $font-weight-semibold;
+                border: 0;
+                max-height: 36px;
+                width: auto;
+                cursor: pointer;
+                text-decoration: none !important;
+                
+                .sublium-loading-ring {
+                    position: absolute;
+                }
+                
+                &.is-full-width {
+                    width: 100%;
+                    min-height: 48px;
+                }
+                
+                &.sublium-btn-cancel {
+                    color: $secondary-color;
+                    background: #fff;
+                }
+                
+                &.sublium-btn-danger {
+                    color: #fff;
+                    background: $error-color;
+                }
+            }
+            
+            button.sublium-btn-primary {
+                width: 100%;
+                min-height: 48px;
+            }
+            
+            &.align-right {
+                @include flex-between;
+                justify-content: flex-end;
+                gap: $spacing-sm;
+            }
+            
+            .sublium-modal-left {
+                width: 100%;
+                @include flex-center;
+                align-items: center;
+                
+                p {
+                    font-size: $font-size-base;
+                    color: $secondary-color;
+                    
+                    span {
+                        background: $secondary-color;
+                        color: #fff;
+                        width: 20px;
+                        height: 20px;
+                        @include flex-center;
+                        border-radius: 50%;
+                        font-size: $font-size-xs;
+                    }
+                }
+            }
+            
+            .sublium-modal-actions {
+                text-align: right;
+                width: 100%;
+            }
+        }
+    }
+}
+
+// Specific Modal Sizes
+.sublium-modal-overlay {
+    &.sublium-product-modal .sublium-modal {
+        @include modal-content(640px);
+        
+        .sublium-modal-header {
+            padding: $spacing-base $spacing-lg;
+            box-shadow: 0 1px 6px 0 hsl(0deg 0% 0% / 10%);
+        }
+        
+        .sublium-modal-content {
+            padding-top: $spacing-md;
+            max-height: calc(100vh - 72px - 56px - 56px);
+            overflow: auto;
+        }
+        
+        .sublium-modal-footer {
+            padding: 10px $spacing-lg;
+            @include flex-between;
+            border-top: 1px solid $border-color;
+        }
+    }
+    
+    &.sublium-update-address-modal .sublium-modal {
+        @include modal-content(788px);
+        margin: auto;
+        top: 0;
+        bottom: 0;
+        max-height: calc(100vh - 72px);
+        left: 0;
+        right: 0;
+        height: fit-content;
+        overflow: auto;
+    }
+    
+    &.sublium-swap-product .sublium-modal {
+        @include modal-content(768px);
+    }
+    
+    &.sublium-skip-modal .sublium-modal-content {
+        display: flex;
+        gap: $spacing-md;
+        flex-direction: column;
+    }
+}
+
+// Success/Failed Modals
+.sublium-success-modal .sublium-modal,
+.sublium-failed-modal .sublium-modal {
+    width: 480px;
+    padding: 44px $spacing-lg 60px;
+    text-align: center;
+}
+
+.sublium-success-modal .sublium-modal-header,
+.sublium-failed-modal .sublium-modal-header {
+    justify-content: center !important;
+    padding: 0 !important;
+}
+
+.sublium-success-modal .sublium-modal-description,
+.sublium-failed-modal .sublium-modal-description {
+    color: $secondary-color;
+    font-size: $font-size-base;
+    line-height: $line-height-lg;
+    text-align: center;
+}
+
+.sublium-success-modal .sublium-modal .sublium-close-modal,
+.sublium-failed-modal .sublium-modal .sublium-close-modal {
+    margin-top: $spacing-lg !important;
+}
+
+.sublium-modal-overlay.sublium-modal.sublium-success-modal .sublium-btn-primary,
+.sublium-modal-overlay.sublium-modal.sublium-failed-modal .sublium-btn-primary {
+    height: 36px;
+    min-height: 36px;
+    margin-top: $spacing-lg;
+    font-size: 15px;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-lg;
+}
+
+// Responsive Modal Styles
+@include mobile {
+    .sublium-modal-overlay {
+        .sublium-modal {
+            max-width: calc(100% - 24px);
+            
+            .sublium-modal-header,
+            .sublium-modal-content,
+            .sublium-modal-footer {
+                padding-left: $spacing-base;
+                padding-right: $spacing-base;
+            }
+            
+            .sublium-modal-footer .sublium-modal-left {
+                max-width: 110px;
+            }
+        }
+        
+        &.sublium-product-modal .sublium-modal {
+            max-width: 100%;
+            max-height: 100%;
+            
+            .sublium-modal-content {
+                height: calc(100vh - 120px);
+                overflow: auto;
+            }
+        }
+        
+        &.sublium-update-address-modal .sublium-modal {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        
+        &.sublium-manage-product .sublium-modal,
+        &.sublium-swap-product .sublium-modal,
+        &.sublium-skip-modal .sublium-modal {
+            max-width: 100%;
+            max-height: 100%;
+            
+            .sublium-modal-content {
+                height: calc(100vh - 120px);
+                overflow: auto;
+            }
+        }
+    }
+}

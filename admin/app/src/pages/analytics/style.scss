@@ -1,0 +1,96 @@
+.fk-analytics {
+	.fk-filter-wrap {
+		flex-basis: unset;
+	}
+	.fk-analytics-filters-wrap {
+		position: sticky;
+		top: 108px;
+		z-index: 9979;
+		background: #ffffff;
+		padding: 0 16px 16px;
+		margin: 0 -16px 0;
+		&.after-tabs {
+			top: calc(108px + 28px + 10px);
+		}
+	}
+	.fk-analytics-filters {
+		.fk-toggler {
+			border: 1px solid $border-color;
+			.fk-button {
+				min-height: 28px;
+				height: 28px;
+				@include text-css(12px, 16px);
+			}
+		}
+	}
+	.fk-tab-section-wrap.horizontal .fk-tab-section-wrap-container {
+		position: sticky;
+		top: 102px;
+		z-index: 9989;
+		background: $white;
+		padding: 0 16px 16px;
+		margin: 0 -16px;
+		width: auto;
+	}
+	.fk-sample-data-notice {
+		margin: 0 0 16px;
+	}
+	&__table-chart-wrapper {
+		display: grid;
+		gap: 24px;
+		grid-template-columns: 1fr 600px;
+	}
+	&__table-stats {
+		box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	}
+	.fk-card.fk-table {
+		margin-bottom: 0;
+		.fk-pagination {
+			padding-bottom: 0;
+		}
+	}
+}
+.fk-analytics__cohort-table {
+	td {
+		padding: 0 !important;
+		span {
+			color: $studio-white;
+			display: block;
+			width: 100%;
+			height: 100%;
+			padding: 12px 10px;
+			font-weight: 500;
+			&[data-alpha="0.1"] {
+				background: rgb(0, 115, 170, 0.1);
+			}
+			&[data-alpha="0.2"] {
+				background: rgb(0, 115, 170, 0.2);
+			}
+			&[data-alpha="0.3"] {
+				background: rgb(0, 115, 170, 0.3);
+			}
+			&[data-alpha="0.4"] {
+				background: rgb(0, 115, 170, 0.4);
+			}
+			&[data-alpha="0.5"] {
+				background: rgb(0, 115, 170, 0.5);
+			}
+			&[data-alpha="0.6"] {
+				background: rgb(0, 115, 170, 0.6);
+			}
+			&[data-alpha="0.7"] {
+				background: rgb(0, 115, 170, 0.7);
+			}
+			&[data-alpha="0.8"] {
+				background: rgb(0, 115, 170, 0.8);
+			}
+			&[data-alpha="0.9"] {
+				background: rgb(0, 115, 170, 0.9);
+			}
+			&[data-alpha="1.0"],
+			&[data-alpha="1"] {
+				background: rgb(0, 115, 170, 1);
+			}
+		}
+	}
+}

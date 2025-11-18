@@ -1,0 +1,199 @@
+body {
+	.fk-tiles {
+		background: #ffffff;
+		border: 1px solid $border-color;
+		border-radius: 12px;
+		padding: 24px;
+		position: relative;
+		box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+		.fk-tiles__header {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 16px;
+			.fk-tiles__heading {
+				font-weight: 500;
+				font-size: 18px;
+				line-height: 28px;
+				color: $text-color-2;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.fk-tiles__subheading {
+				font-weight: 400;
+				font-size: 13px;
+				line-height: 20px;
+				color: $text-color-3;
+			}
+		}
+		.fk-tiles__item-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(max(212px, calc((100% - 3 * 48px) / 4)), 1fr));
+			gap: 48px;
+			.fk-tiles__item {
+				position: relative;
+				&:not(:last-child):after {
+					content: "";
+					position: absolute;
+					right: -24px;
+					height: 56px;
+					border-right: 1px solid #dedfea;
+					top: 50%;
+					transform: translateY(-50%);
+				}
+				&:nth-child(4n)::after {
+					content: unset;
+				}
+				.fk-tiles__item-header {
+					display: flex;
+					align-items: center;
+					gap: 8px;
+					margin-bottom: 12px;
+
+					.fk-tiles__item-icon {
+						height: 28px;
+						width: 28px;
+						background-color: $ghost-white;
+						display: flex;
+						justify-content: center;
+						align-items: center;
+						border-radius: 54px;
+					}
+					.fk-tiles__item-title {
+						font-weight: 500;
+						font-size: 13px;
+						line-height: 20px;
+						&.has-tooltip {
+							text-decoration-line: underline;
+							text-decoration-style: dotted;
+							text-decoration-skip-ink: auto;
+							text-decoration-color: #9C9C9C;
+						}
+					}
+				}
+				.fk-tiles__item-content {
+					.fk-tiles__item-value-wrap {
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+						gap: 24px;
+						.fk-tiles__item-value {
+							&,
+							span:not(.fk-analytics__amount-decimal) {
+								font-weight: 400;
+								font-size: 28px;
+								line-height: 40px;
+							}
+						}
+					}
+					.fk-tiles__item-label {
+						font-weight: 400;
+						font-size: 12px;
+						line-height: 16px;
+						color: $text-color-3;
+					}
+					.fk-tiles__item-tags {
+						display: flex;
+						gap: 8px;
+						align-items: center;
+						margin-top: 8px;
+						.fk-tiles__item-tag {
+							padding: 4px 8px;
+							border-radius: 8px;
+							background: $ghost-white;
+							@include text-css(13px, 16px, 400);
+							display: flex;
+							flex-direction: column;
+							gap: 4px;
+							flex: 1;
+							span {
+								color: $text-color-3;
+								> span {
+									color: $text-color-2;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.has-vertical {
+			.fk-tiles__item-content {
+				margin-bottom: 24px;
+			}
+
+			.fk-tiles__item-list {
+				gap: 24px;
+
+				.fk-tiles__item-header {
+					margin-bottom: 8px;
+				}
+
+				.fk-tiles__item:not(:last-child):after {
+					content: "";
+					display: block;
+					width: 100%;
+					height: 1px;
+					background-color: #dedfea;
+					position: absolute;
+					bottom: 0;
+					left: 0;
+					top: unset;
+				}
+			}
+		}
+	}
+
+	@media screen and (max-width: 1280px) {
+		.fk-tiles {
+			.fk-tiles__item-list {
+				grid-template-columns: repeat(3, auto);
+				.fk-tiles__item {
+					position: relative;
+					&:nth-child(4n)::after {
+						content: "";
+					}
+					&:nth-child(3n)::after {
+						content: unset;
+					}
+				}
+			}
+		}
+	}
+
+	@media screen and (max-width: 1024px) {
+		.fk-tiles {
+			.fk-tiles__item-list {
+				grid-template-columns: repeat(2, auto);
+				.fk-tiles__item {
+					position: relative;
+					&:nth-child(4n)::after {
+						content: "";
+					}
+					&:nth-child(3n)::after {
+						content: "";
+					}
+					&:nth-child(2n)::after {
+						content: unset;
+					}
+				}
+			}
+		}
+	}
+	&.rtl {
+		.fk-tiles {
+			.fk-tiles__item-list {
+				.fk-tiles__item {
+					.fk-tiles__item-content .fk-delta {
+						padding: 0 0 0 24px;
+					}
+				}
+			}
+			& .fk-tiles__item:not(:nth-child(4n))::after {
+				right: auto;
+				left: -24px;
+			}
+		}
+	}
+}

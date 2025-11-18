@@ -1,0 +1,87 @@
+.fkcrm-editable-title {
+	max-width: 800px;
+	white-space: break-spaces;
+	word-break: break-all;
+	&.components-base-control {
+		margin: 0 0 0 -9px;
+		.components-base-control__field {
+			margin-bottom: 0;
+			input[type="text"] {
+				border-color: $white;
+				padding: 4px 8px;
+				border-radius: 8px;
+				height: 36px;
+				min-width: 300px;
+				max-width: 60vw;
+				margin: 0;
+				max-width: 800px;
+				width: auto;
+				min-width: auto;
+				line-height: auto;
+				height: auto;
+				margin: 0 0 -10px -9px;
+				&:hover,
+				&:focus {
+					border-color: $grey-bg;
+					box-shadow: none;
+				}
+			}
+		}
+	}
+
+	&:hover:not(.fkcrm-editing-title):not(.is-disabled) {
+		position: relative;
+		&::before {
+			content: "";
+			display: block;
+			position: absolute;
+			width: calc(100% + 16px);
+			height: calc(100% + 10px);
+			border: 1px solid $grey-bg;
+			border-radius: 8px;
+			left: -8px;
+			top: -5px;
+		}
+	}
+	&.disable-resize {
+		resize: none;
+	}
+}
+
+.fkcrm-editable-title {
+	font-size: 18px;
+	margin-top: 0;
+	line-height: 28px;
+	&:hover:not(.fkcrm-editing-title) {
+		&::before {
+			top: -5px;
+			height: calc(100% + 10px);
+		}
+	}
+}
+
+.fkcrm-admin-modal .fkcrm-components-modal__content,
+.fkcrm-slider {
+	textarea.fkcrm-editable-title {
+		min-height: 40px;
+		height: 40px;
+		max-width: 800px;
+		resize: none;
+		box-sizing: border-box;
+		overflow: hidden;
+		font-weight: 500;
+		color: $text-color-2;
+		line-height: 30px;
+		padding: 4px 8px;
+		margin: -10px 0 -10px -9px;
+		border-radius: 8px;
+		display: flex;
+		align-items: center;
+
+		&:focus {
+			color: $text-color-2;
+			box-shadow: none;
+			border-color: $grey-bg;
+		}
+	}
+}

@@ -1,0 +1,9 @@
+.fk-color-indicator {
+	width: 30px;
+	min-height: 30px;
+	border-radius: 50%;
+	display: inline-block;
+	padding: 0;
+	background: #fff linear-gradient(-35deg, rgba(0, 0, 0, 0) 48%, #ddd 0, #ddd 51%, rgba(0, 0, 0, 0) 0);
+	// background: $studio-white linear-gradient(-45deg, transparent 48%, $gray-300 48%, $gray-300 52%, transparent 52%);
+}
